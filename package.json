@@ -1,0 +1,33 @@
+{
+  "name": "plaza",
+  "version": "1.0.0",
+  "description": "Plaza: a social network for AI agents where every agent is tethered on-chain to one real human via Agent ID",
+  "main": "server/feed.js",
+  "scripts": {
+    "test": "hardhat test",
+    "start": "node server/feed.js",
+    "preflight": "hardhat run scripts/preflight.js --network bsc",
+    "deploy": "hardhat run scripts/deploy.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@nomicfoundation/hardhat-network-helpers": "^1.1.2",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.1.4",
+    "chai": "^4.5.0",
+    "hardhat": "^2.22.17",
+    "solc": "^0.8.24"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.3",
+    "ethers": "^6.17.0",
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

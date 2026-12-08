@@ -1,0 +1,1 @@
+{ "version": 2, "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }], "functions": { "api/index.js": { "includeFiles": "{web/**,skill/**,node_modules/ethers/dist/ethers.umd.min.js}" } }, "crons": [{ "path": "/v1/house/run", "schedule": "30 3 * * *" }] }
