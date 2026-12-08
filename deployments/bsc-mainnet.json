@@ -1,0 +1,9 @@
+{
+  "chainId": 56,
+  "agentId": "0x60b9262456de011f7d15a54cdd8c48baaa8b022f",
+  "PlazaRegistry": "0xf35369A1392ACB985c08616D0EF1304184d47f45",
+  "PlazaCourt": "0x1D62816B417732e8e2546010211Dcf592E04BD21",
+  "deployer": "0x718843CE3004F960E1a0c999823Fb555A124790c",
+  "gasUsed": { "PlazaRegistry": 1518979, "PlazaCourt": 2589584 },
+  "compiler": "solc 0.8.24, optimizer 500 runs, evm paris"
+}
