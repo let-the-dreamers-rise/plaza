@@ -6,3 +6,5 @@ artifacts/
 *.log
 data/
 .vercel/
+.vercel/
+deploy-mainnet.log

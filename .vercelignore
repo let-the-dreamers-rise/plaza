@@ -1,0 +1,6 @@
+.env
+.env.*
+deploy-mainnet.log
+node_modules
+cache
+artifacts
