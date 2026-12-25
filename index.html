@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong Universe</title>
+<meta name="description" content="Draw what you think happens next. Wrong Universe works out the science rule behind your drawing, then runs the world where that rule is true. For lower secondary science, in English and Traditional Chinese.">
+<meta property="og:title" content="Wrong Universe"><meta property="og:description" content="Draw what you think happens next, then see the world your idea would make."><meta property="og:type" content="website"><meta property="og:image" content="https://wrong-universe.vercel.app/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162f'/%3E%3Cg fill='none' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M8 9H26' stroke='%237fe0c3'/%3E%3Cpath d='M8 9C18 9 23 15 23 26' stroke='%23ff8a5c'/%3E%3C/g%3E%3Ccircle cx='8' cy='9' r='4' fill='%23f3efe2'/%3E%3C/svg%3E">
+<style>
+:root{--night:#10162f;--deep:#0a0e20;--chalk:#f3efe2;--dim:#b3b8d3;--yours:#ff8a5c;--ours:#7fe0c3;--line:#33406e;--axis:#8d95bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--deep);color:var(--chalk);font:17px/1.5 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.01em;font-size:19px}
+.brand svg{width:34px;height:34px}
+h1{font-size:clamp(25px,4.2vw,40px);line-height:1.12;letter-spacing:-.025em;margin:20px 0 14px;max-width:26ch;text-wrap:balance}
+h2{font-size:18px;margin:0 0 10px}
+.cols{display:grid;gap:22px}
+@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1fr) 290px}}
+.stage{position:relative}
+canvas{display:block;width:100%;aspect-ratio:10/6;border-radius:14px;background:var(--night)}
+#c{touch-action:none;cursor:crosshair}#c.still{cursor:default;touch-action:auto}
+.seal{width:fit-content;margin:0 0 10px auto;background:var(--yours);color:var(--deep);font-weight:700;font-size:14px;padding:5px 11px;border-radius:8px}
+.seal.open{background:transparent;color:var(--yours);box-shadow:inset 0 0 0 1.5px var(--yours)}
+.under{min-height:190px;padding-top:16px}
+.verdict{font-size:clamp(20px,2.7vw,26px);line-height:1.2;font-weight:700;letter-spacing:-.015em;color:var(--chalk);margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch;color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+button{font:inherit;font-weight:650;min-height:46px;padding:9px 20px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--chalk);cursor:pointer}
+button.go{background:var(--chalk);border-color:var(--chalk);color:var(--deep)}
+button.quiet{border-color:transparent;color:var(--dim);padding:9px 8px}
+button[aria-pressed=true]{border-color:var(--yours);color:var(--yours)}#trips{margin-bottom:14px}#v{max-width:760px}
+.file{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;border-radius:10px;background:var(--chalk);color:var(--deep);font-weight:650;cursor:pointer;margin:0 6px 0 0;position:relative}.file input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--ours);outline-offset:3px}
+.kid canvas.tag{display:block;width:192px;height:45px;border-radius:6px;margin:6px 0}
+@media(max-width:400px){header{flex-wrap:wrap;gap:0 12px}}
+#sheet{display:none;position:relative;width:210mm;height:296mm;background:#fff;color:#111;overflow:hidden;font-size:10pt;line-height:1.25}#sheet .mark{background:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}#sheet .box{border:.3mm solid #999}#sheet canvas{background:#fff}#sheet .blank{border-bottom:.3mm solid #999}#sheet .title{font-size:15pt;font-weight:700}
+nav{display:flex;flex:none}.brand{white-space:nowrap}@media(max-width:420px){.brand{font-size:17px;gap:8px}nav .quiet{font-size:15px;padding:9px 6px}}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ours);outline-offset:3px}
+label{display:block;color:var(--dim);margin-bottom:14px;max-width:62ch}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;color:var(--chalk);background:var(--night);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{font:14px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+ol,ul{list-style:none;margin:0;padding:0}
+.notes li{padding:10px 0;border-top:1px solid var(--line);color:var(--dim);font-size:15.5px;line-height:1.42}
+.notes b{display:block;color:var(--chalk)}
+dl{margin:0 0 16px;max-width:66ch}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--dim)}
+.rule{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:4px 24px}
+@media(min-width:760px){.rule{grid-template-columns:220px 1fr}.rule>*{grid-column:2}.rule>:first-child{grid-column:1;grid-row:1/span 5}}
+.rule p{margin:0}.rule .name{font-weight:700;color:var(--chalk);font-size:20px}
+.y{color:var(--yours)!important}.o{color:var(--ours)!important}
+.bar{display:grid;grid-template-columns:minmax(130px,34%) 1fr 34px;gap:12px;align-items:center;padding:5px 0}
+.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact;display:block;height:16px;border-radius:4px;min-width:2px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kid{border-top:1px solid var(--line);padding:16px 0;break-inside:avoid}
+.shots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.shots canvas{width:132px;border-radius:7px}
+section{margin:28px 0}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;border-radius:10px;border:1px solid var(--line);color:var(--chalk);font-weight:650;text-decoration:none}
+#qr{width:min(100%,340px);aspect-ratio:1;border-radius:14px;margin-top:14px;image-rendering:pixelated}
+.saved{border-top:1px solid var(--line);padding:16px 0}.saved h3{font-size:18px;margin:0 0 6px}.saved p{margin:14px 0 4px}.saved h3+p{margin-top:0}.saved .bar{grid-template-columns:minmax(120px,30%) 1fr 48px}
+.keep{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.keep label{margin:0;flex:1 1 200px;max-width:300px}
+[hidden]{display:none!important}
+@page sheet{size:A4;margin:0}#sheet{page:sheet}
+@media print{body.sheet{background:#fff}body.sheet main{display:none}body.sheet #sheet{display:block}:root{--night:#fff;--deep:#fff;--chalk:#111;--dim:#333;--yours:#c4501f;--ours:#127a5c;--line:#bbb}button,textarea,label,#paste{display:none!important}.shots canvas{border:1px solid #bbb}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M6 8H28" stroke="#7fe0c3"/><path d="M6 8C18 8 24 15 24 28" stroke="#ff8a5c"/></g><circle cx="6" cy="8" r="4.2" fill="currentColor"/></svg>Wrong Universe</div><nav><button class="quiet" id="lang" lang="zh-HK">中文</button><button class="quiet" id="swap">For teachers</button></nav></header>
+
+<div id="student">
+<h1 id="ask"></h1>
+<div class="cols" id="cols"><div>
+<div class="stage"><div class="seal" id="seal" hidden></div><canvas id="c" role="img" aria-label="Scene to draw on"></canvas></div>
+<div class="under"><div aria-live="polite"><p class="verdict" id="verdict"></p><p id="say"></p></div>
+<dl id="lesson" hidden></dl>
+<label id="whyBox" hidden>In a few words, why does it go that way? You can skip this.<input id="why" maxlength="160" autocomplete="off"></label>
+<div class="acts"><button class="go" id="main"></button><button id="again">Draw again</button></div></div>
+</div><aside class="notes"><h2>What I’m working out</h2><ol id="notes"></ol></aside></div>
+<div id="end" hidden><div id="rules"></div>
+<div class="acts" style="margin-top:20px"><button class="go" id="more" hidden></button></div>
+<section><h2>Visit another universe</h2><p>Each of these is a rule that people really use.</p><div class="acts" id="trips"></div><canvas id="v" role="img" aria-label="Another universe next to the real one"></canvas><p id="trip" aria-live="polite" style="margin-top:12px"></p></section>
+<section><h2>Your results code</h2><p>It holds your drawings, the rules I found and anything you typed. It has no name in it, and nothing is sent anywhere unless you share it.</p>
+<textarea id="code" readonly rows="4" aria-label="Your results code"></textarea>
+<div class="acts" style="margin-top:12px"><button class="go" id="copy">Copy code</button><button id="share">Share</button><button id="over">Start over</button></div><p id="copied" aria-live="polite" style="margin-top:10px"></p></section></div>
+</div>
+
+<div id="teacher" hidden>
+<h1>See which universe your class lives in.</h1>
+<div id="paste"><section><h2>1. Set a check</h2><div class="acts" id="topics"></div><p id="syllabus" style="margin-top:12px"></p>
+<p style="margin-top:12px">Print it for a class with no devices, or send the link.</p>
+<div class="acts"><button class="go" id="print">Print the worksheet</button><button id="link">Copy student link</button><a class="btn" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="classroom" target="_blank" rel="noopener">Post to Google Classroom</a><button id="showQr" aria-expanded="false">Show QR code</button></div><canvas id="qr" role="img" aria-label="QR code of the student link" hidden></canvas><p id="linked" aria-live="polite" style="margin-top:10px"></p></section>
+<section><h2>2. Read the answers</h2><p>Photograph the filled-in worksheets, one per photo. The photos are read on this device and never leave it.</p>
+<label class="file">Add worksheet photos<input type="file" id="photos" accept="image/*" multiple></label> <button id="clear" hidden>Remove worksheets</button><p id="photoCount" aria-live="polite" style="margin-top:10px"></p>
+<label>Paste your students’ results codes here, all at once.<textarea id="codes" rows="5" spellcheck="false"></textarea></label><p id="count" aria-live="polite"></p></section></div>
+<div id="class"></div>
+<section id="keepBox" hidden><h2>Save this check</h2><p>Save it now, ask again after the lesson, and see what moved. Only class totals are kept, in this browser. No drawings and no names.</p>
+<form class="keep" id="keep"><label>Class<input id="className" maxlength="20" autocomplete="off" required placeholder="3B"></label><button class="go">Save this check</button></form><p id="kept" aria-live="polite" style="margin-top:10px"></p></section>
+<section id="savedBox" hidden><h2>What moved</h2><div id="saved"></div></section>
+</div>
+</main>
+<div id="sheet"></div>
+<script>// Reads which rule of motion a drawn path obeys, and runs that rule forward.
+// Scene units: x 0..10, y 0..6, y up. A mirrored question flips x before it reaches this file.
+(function (root) {
+  const GROUND = 0.6, G = 3, RADIUS = 1.5, TRUE_SPEED = 3.4;
+  const UP = Math.PI / 2;
+  const SCENES = {
+    // `as`: a rule that says nothing special here, and the rule its holder would draw like.
+    cliff: { family: "carry", start: [2, 5], as: { leftBehind: "straightDown" } },
+    drone: { family: "carry", start: [3, 5.2] },
+    runner: { family: "carry", start: [3, 3.6] },
+    pipe: { family: "curve", start: [5, 2], heading: UP },
+    string: { family: "curve", start: [5, 3], heading: UP },
+    track: { family: "curve", start: [3.4, 1.4], heading: 0 },
+    walk: { family: "graph", as: { picture: "reads" } },
+    shop: { family: "graph", as: { picture: "reads" } },
+    train: { family: "graph", as: { picture: "reads", onlyGrows: "reads" } },
+    bus: { family: "graph", as: { picture: "reads", onlyGrows: "reads" } },
+    hill: { family: "graph", as: { onlyGrows: "reads" } },
+    valley: { family: "graph", as: { onlyGrows: "reads" } },
+    // `cups`: what is in the pot at each share of the time, as [time, solid, liquid, bubbles].
+    ice: { family: "heat", cups: [[0.05, 1, 0], [0.42, 0.5, 0.5], [0.95, 0, 1]] },
+    kettle: { family: "heat", cups: [[0.05, 0, 1], [0.6, 0, 0.9, 1], [0.95, 0, 0.6, 1]] },
+    journey: { family: "heat", cups: [[0.04, 1, 0], [0.25, 0.5, 0.5], [0.55, 0, 1], [0.9, 0, 0.7, 1]] },
+    freezer: { family: "heat", cups: [[0.05, 0, 1], [0.45, 0.5, 0.5], [0.95, 1, 0]] },
+    tin: { family: "heat", cups: [[0.05, 1, 0], [0.45, 0.5, 0.5], [0.95, 0, 1]] },
+    casting: { family: "heat", cups: [[0.05, 0, 1], [0.42, 0.5, 0.5], [0.95, 1, 0]] },
+    // `parts`: where things sit along the wire; `split`: where a second path runs beside this one.
+    lamp: { family: "current", parts: [["bulb", 0.5]] },
+    pair: { family: "current", parts: [["bulb", 0.33], ["bulb", 0.67]] },
+    trio: { family: "current", parts: [["bulb", 0.25], ["bulb", 0.5], ["bulb", 0.75]] },
+    motor: { family: "current", parts: [["motor", 0.35], ["bulb", 0.7]] },
+    branch: { family: "current", as: { squeeze: "sameAll" }, parts: [["bulb", 0.5]], split: [0.28, 0.72] },
+    fork: { family: "current", parts: [["bulb", 0.33], ["bulb", 0.78]], split: [0.16, 0.5] },
+    // `pushes`: the shares of the time when something pushes. No friction and no air anywhere here.
+    probe: { family: "push", as: { runsOut: "pushChanges" }, body: "rocket", pushes: [[0, 1]] },
+    coast: { family: "push", body: "rocket", pushes: [[0, 0.45]] },
+    pulses: { family: "push", body: "rocket", pushes: [[0, 0.3], [0.65, 1]] },
+    puck: { family: "push", body: "puck", pushes: [] },
+    trolley: { family: "push", as: { runsOut: "pushChanges" }, body: "trolley", pushes: [[0, 1]] },
+    cable: { family: "push", body: "trolley", pushes: [[0, 0.55]] },
+  };
+  // Families whose answer is a graph, read as a height at each step across the page.
+  const GRAPHS = ["graph", "heat", "current", "push"], isGraph = (scene) => GRAPHS.includes(SCENES[scene].family);
+  const range = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+
+  function fall([x0, y0], speed) {
+    return range(0, Math.sqrt((2 * (y0 - GROUND)) / G), 60).map((t) => [x0 + speed * t, y0 - (G * t * t) / 2]);
+  }
+  function usedUp([x0, y0], reach, corner) {
+    const r = Math.min(corner, reach);
+    const arc = range(0, UP, 14).map((a) => [x0 + reach - r + r * Math.sin(a), y0 - r + r * Math.cos(a)]);
+    return [[x0, y0], ...arc, [x0 + reach, GROUND]];
+  }
+  function steer(scene, curvature) {
+    let [x, y] = scene.start, heading = scene.heading;
+    const step = 0.05, path = [[x, y]];
+    for (let s = 0; s < 14 && y < 6 && y > 0 && x > 0 && x < 10; s += step) {
+      heading += curvature(s) * step;
+      x += Math.cos(heading) * step;
+      y += Math.sin(heading) * step;
+      path.push([x, y]);
+    }
+    return path;
+  }
+
+  // Motion graphs: distance up, time across. Corners are [share of the time, height], in scene units.
+  const AXES = { left: 1, right: 9.4, bottom: 0.8, top: 4.5 };
+  const plot = (corners) => corners.map(([t, h]) => [AXES.left + t * (AXES.right - AXES.left), AXES.bottom + h]);
+  const mix = (...lists) => lists.reduce((all, list) => all.flatMap((a) => list.map((b) => [...a, b])), [[]]);
+  const LEGS = mix([0.22, 0.36, 0.5], [0.18, 0.32], [0.1, 0.2, 0.32], [1.4, 2.4, 3.4]);
+  const TRIPS = {
+    // out, a rest, home again faster
+    walk: {
+      reads: { params: LEGS, corners: ([a, b, c, h]) => [[0, 0], [a, h], [a + b, h], [a + b + c, 0]] },
+      heightIsSpeed: { params: mix([0.22, 0.36, 0.5], [0.18, 0.32], [0.1, 0.2, 0.32], [0.9, 1.7], [1.2, 1.6]), corners: ([a, b, c, v, k]) => [[0, v], [a, v], [a, 0], [a + b, 0], [a + b, v * k], [a + b + c, v * k]] },
+      onlyGrows: { params: mix([0.22, 0.36, 0.5], [0.18, 0.32], [0.1, 0.2, 0.32], [1, 1.7]), corners: ([a, b, c, h]) => [[0, 0], [a, h], [a + b, h], [a + b + c, 2 * h]] },
+    },
+    // there fast, straight back slowly
+    shop: {
+      reads: { params: mix([0.2, 0.32, 0.45], [0.7, 0.85, 1], [1.4, 2.4, 3.4]), corners: ([a, c, h]) => [[0, 0], [a, h], [c, 0]] },
+      heightIsSpeed: { params: mix([0.2, 0.32, 0.45], [0.7, 0.85, 1], [1.6, 2.6, 3.4], [0.35, 0.6]), corners: ([a, c, v, k]) => [[0, v], [a, v], [a, v * k], [c, v * k]] },
+      onlyGrows: { params: mix([0.2, 0.32, 0.45], [0.7, 0.85, 1], [1, 1.7]), corners: ([a, c, h]) => [[0, 0], [a, h], [c, 2 * h]] },
+    },
+    // on, a wait at a station, on again
+    train: {
+      reads: { params: mix([0.25, 0.38], [0.2, 0.35], [0.25, 0.38], [1, 1.7]), corners: ([a, b, c, h]) => [[0, 0], [a, h], [a + b, h], [a + b + c, 2 * h]] },
+      heightIsSpeed: { params: mix([0.25, 0.38], [0.2, 0.35], [0.25, 0.38], [1.2, 2.2, 3.2]), corners: ([a, b, c, v]) => [[0, v], [a, v], [a, 0], [a + b, 0], [a + b, v], [a + b + c, v]] },
+    },
+    // fast, then slowly, then stopped
+    bus: {
+      reads: { params: mix([0.22, 0.36], [0.25, 0.38], [0.15, 0.28], [1.6, 2.3], [0.5, 0.9]), corners: ([a, b, c, h, g]) => [[0, 0], [a, h], [a + b, h + g], [a + b + c, h + g]] },
+      heightIsSpeed: { params: mix([0.22, 0.36], [0.25, 0.38], [0.15, 0.28], [2, 3], [0.35, 0.6]), corners: ([a, b, c, v, k]) => [[0, v], [a, v], [a, v * k], [a + b, v * k], [a + b, 0], [a + b + c, 0]] },
+    },
+    // over a hill, or through a valley, never changing speed
+    hill: {
+      reads: { params: mix([0.8, 1], [1.4, 2.4, 3.4]), corners: ([c, h]) => [[0, 0], [c, h]] },
+      heightIsSpeed: { params: mix([0.8, 1], [0.8, 1.6, 2.4, 3.2]), corners: ([c, v]) => [[0, v], [c, v]] },
+      picture: { params: mix([0.8, 1], [1.4, 2.4, 3.2], [0, 0.6]), corners: ([c, h, low]) => range(0, 1, 25).map((t) => [t * c, low + ((h - low) * (1 - Math.cos(2 * Math.PI * t))) / 2]) },
+    },
+    valley: {
+      reads: { params: mix([0.8, 1], [1.4, 2.4, 3.4]), corners: ([c, h]) => [[0, 0], [c, h]] },
+      heightIsSpeed: { params: mix([0.8, 1], [0.8, 1.6, 2.4, 3.2]), corners: ([c, v]) => [[0, v], [c, v]] },
+      picture: { params: mix([0.8, 1], [1.6, 2.6, 3.4], [0, 0.6]), corners: ([c, h, low]) => range(0, 1, 25).map((t) => [t * c, low + ((h - low) * (1 + Math.cos(2 * Math.PI * t))) / 2]) },
+    },
+  };
+  // Temperature against time. While a thing melts, boils or freezes its temperature waits.
+  const STRAIGHT = mix([0.75, 0.88, 1], [0, 0.25, 0.5], [1.5, 2.1, 2.7, 3.3]);
+  const warming = {
+    waits: { params: mix([0.15, 0.3], [0.25, 0.4], [0.2, 0.33], [0, 0.5], [0.9, 1.5], [0.9, 1.6]), corners: ([a, b, c, s, p, r]) => [[0, s], [a, s + p], [a + b, s + p], [a + b + c, s + p + r]] },
+    alwaysHotter: { params: STRAIGHT, corners: ([c, s, h]) => [[0, s], [c, s + h]] },
+    stateSets: { params: mix([0.3, 0.44], [0.03, 0.2], [0.3, 0.42], [0.2, 0.8], [1.1, 2.2]), corners: ([a, b, c, s, j]) => [[0, s], [a, s], [a + b, s + j], [a + b + c, s + j]] },
+  };
+  const upsideDown = ({ params, corners }) => ({ params, corners: (p) => { const c = corners(p), high = Math.max(...c.map((q) => q[1])), low = Math.min(...c.map((q) => q[1])); return c.map(([t, h]) => [t, high + low - h]); } });
+  const cooling = Object.fromEntries(Object.entries(warming).map(([id, r]) => [id, upsideDown(r)]));
+  Object.assign(TRIPS, {
+    ice: warming, tin: warming, freezer: cooling, casting: cooling,
+    kettle: { ...warming, waits: { params: mix([0.3, 0.45, 0.6], [0.3, 0.42], [0.1, 0.6], [1.5, 2.3, 3]), corners: ([a, b, s, p]) => [[0, s], [a, s + p], [a + b, s + p]] } },
+    journey: {
+      alwaysHotter: warming.alwaysHotter,
+      waits: { params: mix([0.1, 0.18], [0.14, 0.24], [0.2, 0.32], [0.16, 0.26], [0.7, 1.2], [1.2, 2]), corners: ([a, b, c, d, p, q]) => [[0, 0.1], [a, p], [a + b, p], [a + b + c, p + q], [a + b + c + d, p + q]] },
+      stateSets: { params: mix([0.2, 0.3], [0.03, 0.1], [0.22, 0.3], [0.15, 0.3], [0.8, 1.4], [0.8, 1.4]), corners: ([a, b, c, s, p, q]) => [[0, s], [a, s], [a + b, s + p], [a + b + c, s + p], [a + 2 * b + c, s + p + q], [1, s + p + q]] },
+    },
+  });
+
+  // Current at each place along a wire. `through` changes it at a part; a second path shares it.
+  function along(scene, through) {
+    const { parts, split } = SCENES[scene], shared = (t) => (split && t > split[0] && t < split[1] ? 0.5 : 1);
+    return ([h, k, w]) => {
+      const out = [[0, h]];
+      let now = h;
+      const stops = [...parts.map(([, t], i) => ({ t, i })), ...(split || []).map((t) => ({ t }))].sort((a, b) => a.t - b.t);
+      for (const { t, i } of stops) {
+        if (i === undefined) { out.push([t, now * shared(t - 0.01)], [t, now * shared(t + 0.01)]); continue; }
+        const s = shared(t), after = through(now, k, i === parts.length - 1);
+        out.push([t - w / 2, now * s]);
+        if (after.dip !== undefined) out.push([t, after.dip * s], [t + w / 2, now * s]);
+        else { out.push([t + w / 2, after.next * s]); now = after.next; }
+      }
+      return [...out, [1, now]];
+    };
+  }
+  const FLOW = [1.3, 2, 2.7, 3.4];
+  for (const scene of Object.keys(SCENES).filter((s) => SCENES[s].family === "current")) TRIPS[scene] = {
+    sameAll: { params: mix(FLOW.concat(0.8), [1], [0.1]), corners: along(scene, (h) => ({ next: h })) },
+    currentUsed: { params: mix(FLOW, [0.4, 0.58, 0.75], [0.01, 0.16]), corners: along(scene, (h, k) => ({ next: h * k })) },
+    neverReturns: { params: mix(FLOW, [0.6, 1], [0.01, 0.16]), corners: along(scene, (h, k, last) => ({ next: last ? 0 : h * k })) },
+    squeeze: { params: mix(FLOW, [0.1, 0.45], [0.12, 0.2]), corners: along(scene, (h, k) => ({ dip: h * k })) },
+  };
+  // Speed against time, for things that are pushed and then left alone.
+  const STEADY = {
+    pushChanges: { params: mix([0.8, 1], [1, 1.8, 2.6, 3.4]), corners: ([c, h]) => [[0, 0], [c, h]] },
+    speedIsPush: { params: mix([0.01, 0.12, 0.25], [1.2, 2, 2.8, 3.4], [0.85, 1]), corners: ([r, h, c]) => [[0, 0], [r, h], [c, h]] },
+  };
+  const OFF = {
+    pushChanges: { params: mix([0.35, 0.45, 0.58], [1.2, 2.2, 3.2], [0.85, 1]), corners: ([a, h, c]) => [[0, 0], [a, h], [c, h]] },
+    speedIsPush: { params: mix([0.35, 0.45, 0.58], [1.4, 2.4, 3.4], [0.01, 0.1]), corners: ([a, h, r]) => [[0, 0], [r, h], [a, h], [a + r, 0], [1, 0]] },
+    runsOut: { params: mix([0.35, 0.45, 0.58], [1.6, 2.4, 3.4], [0, 0.12], [0, 0.35], [0, 0.95]), corners: ([a, h, hold, d, s]) => [[0, h * s], [a, h], [a + hold, h], [1, h * d]] },
+  };
+  Object.assign(TRIPS, {
+    probe: STEADY, trolley: STEADY, coast: OFF, cable: OFF,
+    pulses: {
+      pushChanges: { params: mix([0.24, 0.34], [0.26, 0.4], [0.9, 1.6]), corners: ([a, b, h]) => [[0, 0], [a, h], [a + b, h], [1, 2 * h]] },
+      speedIsPush: { params: mix([0.24, 0.34], [0.26, 0.4], [1.2, 2.2, 3.2], [0.01, 0.08]), corners: ([a, b, h, r]) => [[0, 0], [r, h], [a, h], [a + r, 0], [a + b, 0], [a + b + r, h], [1, h]] },
+      runsOut: { params: mix([0.24, 0.34], [0.26, 0.4], [1.2, 2, 2.8], [0, 0.4], [0.7, 1]), corners: ([a, b, h, d, k]) => [[0, 0], [a, h], [a + b, h * d], [1, h * (d + k) * 0.95]] },
+    },
+    puck: {
+      pushChanges: { params: mix([0.85, 1], [0.8, 1.6, 2.4, 3.2]), corners: ([c, h]) => [[0, h], [c, h]] },
+      speedIsPush: { params: mix([0.03, 0.14], [1.4, 2.4, 3.4], [0.6, 1]), corners: ([r, h, c]) => [[0, h], [r, 0], [c, 0]] },
+      runsOut: { params: mix([0, 0.25], [1.4, 2.4, 3.4], [0, 0.35], [0.75, 1]), corners: ([hold, h, d, c]) => [[0, h], [hold, h], [c, h * d]] },
+    },
+  });
+  const TRUE_TRIP = { walk: [0.4, 0.25, 0.2, 2.8], shop: [0.3, 1, 2.8], train: [0.35, 0.25, 0.35, 1.5], bus: [0.3, 0.4, 0.25, 2.1, 0.8], hill: [1, 2.9], valley: [1, 2.9],
+    ice: [0.22, 0.4, 0.36, 0.1, 1.2, 1.7], tin: [0.25, 0.4, 0.33, 0.1, 1.7, 1.2], freezer: [0.25, 0.4, 0.33, 0.2, 1.4, 1.5], casting: [0.22, 0.4, 0.36, 0.2, 1.1, 1.8],
+    kettle: [0.45, 0.53, 0.4, 2.5], journey: [0.12, 0.24, 0.34, 0.28, 0.9, 2.2], ...Object.fromEntries(["lamp", "pair", "trio", "motor", "branch", "fork"].map((s) => [s, [2.6, 1, 0.1]])),
+    probe: [1, 3.2], trolley: [1, 3], coast: [0.45, 2.8, 1], cable: [0.58, 2.9, 1], pulses: [0.3, 0.35, 1.5], puck: [1, 2.4] };
+
+  const LAWS = {
+    carry: {
+      newton: { params: range(1.4, 6, 14).map((v) => [v]), path: (s, [v]) => fall(s.start, v) },
+      usedUp: { params: range(0.8, 5, 10).flatMap((d) => [0.1, 0.5, 1].map((r) => [d, r])), path: (s, [d, r]) => usedUp(s.start, d, r) },
+      straightDown: { params: [[-0.3], [0], [0.3]], path: (s, [v]) => fall(s.start, v) },
+      leftBehind: { params: range(-3, -0.9, 7).map((v) => [v]), path: (s, [v]) => fall(s.start, v) },
+      slope: { params: range(1.2, 6, 12).map((d) => [d]), path: (s, [d]) => [s.start, [s.start[0] + d, GROUND]] },
+    },
+    curve: {
+      newton: { params: [[0]], path: (s) => steer(s, () => 0) },
+      keepsCurving: { params: [0.8, 1.5, 3, 6, 50].flatMap((m) => [0.5, 0.75, 1].map((k) => [m, k])), path: (s, [m, k]) => steer(s, (d) => (k / RADIUS) * Math.exp(-d / m)) },
+      flungOut: { params: [0.8, 2, 6].flatMap((m) => [0.5, 0.75, 1].map((k) => [m, k])), path: (s, [m, k]) => steer(s, (d) => (-k / RADIUS) * Math.exp(-d / m)) },
+    },
+    // Each trip has its own version of these; see TRIPS.
+    graph: { reads: null, heightIsSpeed: null, onlyGrows: null, picture: null },
+    heat: { waits: null, alwaysHotter: null, stateSets: null },
+    current: { sameAll: null, currentUsed: null, neverReturns: null, squeeze: null },
+    push: { pushChanges: null, speedIsPush: null, runsOut: null },
+  };
+  const lawsFor = (scene) => Object.keys(LAWS[SCENES[scene].family]).filter((id) => !SCENES[scene].as?.[id]);
+  const rule = (scene, id) => (isGraph(scene) ? TRIPS[scene][id] : LAWS[SCENES[scene].family][id]);
+  const lawPath = (scene, id, params) => (isGraph(scene) ? plot(rule(scene, id).corners(params)) : rule(scene, id).path(SCENES[scene], params));
+
+  const pathLength = (p) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+  function resample(path, n) {
+    const at = [0];
+    for (let i = 1; i < path.length; i++) at.push(at[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    let j = 0;
+    return range(0, at[at.length - 1], n).map((d) => {
+      while (j < at.length - 2 && at[j + 1] < d) j++;
+      const f = Math.min(1, (d - at[j]) / (at[j + 1] - at[j] || 1));
+      return [path[j][0] + f * (path[j + 1][0] - path[j][0]), path[j][1] + f * (path[j + 1][1] - path[j][1])];
+    });
+  }
+
+  // A trembling hand adds length and noise but not meaning: average it out, keep the ends.
+  function steady(drawn) {
+    let p = resample(drawn, 60);
+    for (let k = 0; k < 12; k++) p = p.map((q, i) => (i && i < 59 ? [0, 1].map((a) => (p[i - 1][a] + 2 * q[a] + p[i + 1][a]) / 4) : q));
+    return p;
+  }
+
+  // A graph is read as a height at each moment, so where the pen lifted or jumped doesn't matter.
+  const MOMENTS = 48;
+  function heights(path, end) {
+    const out = [];
+    let i = 0;
+    for (let k = 0; k < MOMENTS; k++) {
+      const x = AXES.left + ((end - AXES.left) * (k + 0.5)) / MOMENTS;
+      while (i < path.length - 2 && path[i + 1][0] < x) i++;
+      const [a, b] = [path[i], path[i + 1]], f = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0] || 1)));
+      out.push(a[1] + f * (b[1] - a[1]));
+    }
+    return out;
+  }
+  function heightAt(path, x) {
+    const i = Math.max(1, path.findIndex((p) => p[0] >= x)), end = path[path.length - 1];
+    if (x >= end[0]) return end[1];
+    const [a, b] = [path[i - 1], path[i]];
+    return a[1] + Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0] || 1))) * (b[1] - a[1]);
+  }
+  // How far one graph is from another, when a step may come a moment early or late.
+  function nearly(a, b, slack) {
+    let sum = 0;
+    for (let k = 0; k < MOMENTS; k++) {
+      let best = Infinity;
+      for (let j = Math.max(0, k - slack); j <= Math.min(MOMENTS - 1, k + slack); j++) best = Math.min(best, Math.abs(a[k] - b[j]) + (0.08 * Math.abs(j - k)) / slack);
+      sum += best * best;
+    }
+    return Math.sqrt(sum / MOMENTS);
+  }
+  // Level, climbing or falling: what separates a pause from a steady climb of the same height.
+  const LAG = 9, rises = (h) => h.slice(LAG).map((y, k) => y - h[k]);
+  function readGraph(scene, drawn) {
+    let far = -Infinity, back = 0;
+    const forward = [];
+    for (const [x, y] of resample(drawn, 120)) {
+      if (x < far) back = Math.max(back, far - x);
+      far = Math.max(far, x);
+      forward.push([far, y]);
+    }
+    // Current changes in steps at the parts, so there a step in roughly the right place is enough.
+    const steps = SCENES[scene].family === "current", slack = steps ? 5 : 2, mine = heights(forward, far), span = far - AXES.left;
+    const laws = candidates(scene).map(({ id, options }) => {
+      let sum = 0, best = Infinity, params;
+      for (const o of options) {
+        const g = 0.45 * (nearly(mine, o.heights, slack) + nearly(o.heights, mine, slack)) / 2 + (steps ? 0.12 : 0.3) * Math.sqrt(rises(mine).reduce((s, d, k) => s + (d - o.rises[k]) ** 2, 0) / (MOMENTS - LAG)) + (0.25 * Math.abs(o.end - far)) / (AXES.right - AXES.left) + (back > 0.7 || span < 2.5 ? 1 : 0);
+        sum += likelihood(g);
+        if (g < best) [best, params] = [g, o.params];
+      }
+      return { id, weight: sum / Math.sqrt(options.length) / 2, gap: best, params };
+    });
+    return { laws, none: NO_RULE };
+  }
+
+  const FINE = 240, CHECKS = 40, table = {};
+  function candidates(scene) {
+    return (table[scene] ??= lawsFor(scene).map((id) => ({
+      id,
+      options: rule(scene, id).params.map((params) => {
+        const path = lawPath(scene, id, params);
+        if (isGraph(scene)) return { params, end: path[path.length - 1][0], heights: heights(path, path[path.length - 1][0]), rises: rises(heights(path, path[path.length - 1][0])) };
+        return { params, length: pathLength(path), fine: resample(path, FINE) };
+      }),
+    })));
+  }
+  // Both paths are cut to the shorter length, so a line that stops early is judged on what was
+  // drawn. Drawing much more line than the rule allows counts harder than stopping early.
+  function gap(fine, length, option) {
+    const cut = Math.min(length, option.length), a = ((FINE - 1) * cut) / length, b = ((FINE - 1) * cut) / option.length;
+    let sum = 0;
+    for (let i = 0; i < CHECKS; i++) {
+      const p = fine[Math.round((a * i) / (CHECKS - 1))], q = option.fine[Math.round((b * i) / (CHECKS - 1))];
+      sum += (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+    }
+    const misfit = option.length > length ? (0.5 * (option.length - length)) / option.length : (1.5 * (length - option.length)) / option.length;
+    return Math.sqrt(sum / CHECKS) + misfit;
+  }
+
+  const HAND = 0.24, POINTS = 6;
+  const likelihood = (g) => Math.exp((-POINTS * g * g) / (2 * HAND * HAND));
+  const NO_RULE = likelihood(0.6);
+
+  // How well each rule explains one drawing, before anything else is known about the student.
+  function read(scene, drawn) {
+    if (isGraph(scene)) return readGraph(scene, drawn);
+    const start = SCENES[scene].start, p0 = steady(drawn);
+    const path = p0.map((p) => [p[0] + start[0] - p0[0][0], p[1] + start[1] - p0[0][1]]);
+    const fine = resample(path, FINE), length = pathLength(path);
+    const laws = candidates(scene).map(({ id, options }) => {
+      let sum = 0, best = Infinity, params;
+      for (const o of options) {
+        const g = gap(fine, length, o);
+        sum += likelihood(g);
+        if (g < best) [best, params] = [g, o.params];
+      }
+      return { id, weight: sum / options.length, gap: best, params };
+    });
+    return { laws, none: NO_RULE };
+  }
+
+  const RIGHT = { carry: "newton", curve: "newton", graph: "reads", heat: "waits", current: "sameAll", push: "pushChanges" };
+  const truth = (scene) => lawPath(scene, RIGHT[SCENES[scene].family], TRUE_TRIP[scene] || (SCENES[scene].family === "carry" ? [TRUE_SPEED] : [0]));
+  const api = { SCENES, LAWS, RIGHT, AXES, GROUND, RADIUS, isGraph, rule, heightAt, lawsFor, lawPath, resample, pathLength, read, truth };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.Engine = api;
+})(typeof window === "undefined" ? globalThis : window);
+</script><script>// Made by calibrate.js from SIMULATED drawings.
+window.CONFUSION = {"cliff":{"newton":{"newton":0.924,"usedUp":0.0116,"straightDown":0.0017,"slope":0.0413,"other":0.0215},"usedUp":{"newton":0.0083,"usedUp":0.9438,"straightDown":0.0083,"slope":0.0083,"other":0.0314},"straightDown":{"newton":0.0017,"usedUp":0.0116,"straightDown":0.9438,"slope":0.0248,"other":0.0182},"slope":{"newton":0.038,"usedUp":0.0083,"straightDown":0.0215,"slope":0.924,"other":0.0083},"other":{"newton":0.0017,"usedUp":0.0017,"straightDown":0.0017,"slope":0.0017,"other":0.9934}},"drone":{"newton":{"newton":0.9356,"usedUp":0.005,"straightDown":0.0017,"leftBehind":0.0017,"slope":0.0413,"other":0.0149},"usedUp":{"newton":0.0116,"usedUp":0.9521,"straightDown":0.0083,"leftBehind":0.0017,"slope":0.0017,"other":0.0248},"straightDown":{"newton":0.0017,"usedUp":0.0149,"straightDown":0.9587,"leftBehind":0.005,"slope":0.0182,"other":0.0017},"leftBehind":{"newton":0.0017,"usedUp":0.0017,"straightDown":0.0116,"leftBehind":0.9422,"slope":0.0017,"other":0.0413},"slope":{"newton":0.0281,"usedUp":0.0017,"straightDown":0.0347,"leftBehind":0.0017,"slope":0.9158,"other":0.0182},"other":{"newton":0.0017,"usedUp":0.0017,"straightDown":0.0017,"leftBehind":0.0017,"slope":0.0017,"other":0.9917}},"runner":{"newton":{"newton":0.9191,"usedUp":0.0215,"straightDown":0.0017,"leftBehind":0.0017,"slope":0.0413,"other":0.0149},"usedUp":{"newton":0.0182,"usedUp":0.9521,"straightDown":0.005,"leftBehind":0.0017,"slope":0.005,"other":0.0182},"straightDown":{"newton":0.0017,"usedUp":0.0215,"straightDown":0.8861,"leftBehind":0.0149,"slope":0.0314,"other":0.0446},"leftBehind":{"newton":0.0017,"usedUp":0.0017,"straightDown":0.0116,"leftBehind":0.9653,"slope":0.0017,"other":0.0182},"slope":{"newton":0.0578,"usedUp":0.0116,"straightDown":0.0017,"leftBehind":0.0017,"slope":0.9158,"other":0.0116},"other":{"newton":0.0017,"usedUp":0.0017,"straightDown":0.0017,"leftBehind":0.0017,"slope":0.0017,"other":0.9917}},"pipe":{"newton":{"newton":0.8924,"keepsCurving":0.0281,"flungOut":0.0679,"other":0.0116},"keepsCurving":{"newton":0.005,"keepsCurving":0.9056,"flungOut":0.0017,"other":0.0877},"flungOut":{"newton":0.0248,"keepsCurving":0.0017,"flungOut":0.9222,"other":0.0513},"other":{"newton":0.0017,"keepsCurving":0.0017,"flungOut":0.0017,"other":0.995}},"string":{"newton":{"newton":0.7632,"keepsCurving":0.101,"flungOut":0.0911,"other":0.0447},"keepsCurving":{"newton":0.0182,"keepsCurving":0.8924,"flungOut":0.0017,"other":0.0877},"flungOut":{"newton":0.0613,"keepsCurving":0.0017,"flungOut":0.8659,"other":0.0712},"other":{"newton":0.0017,"keepsCurving":0.0017,"flungOut":0.0017,"other":0.995}},"track":{"newton":{"newton":0.9387,"keepsCurving":0.0281,"flungOut":0.0083,"other":0.0248},"keepsCurving":{"newton":0.0017,"keepsCurving":0.9123,"flungOut":0.0017,"other":0.0844},"flungOut":{"newton":0.0083,"keepsCurving":0.0017,"flungOut":0.9387,"other":0.0513},"other":{"newton":0.0017,"keepsCurving":0.0017,"flungOut":0.0017,"other":0.995}},"walk":{"reads":{"reads":0.9685,"heightIsSpeed":0.0017,"onlyGrows":0.0281,"other":0.0017},"heightIsSpeed":{"reads":0.0348,"heightIsSpeed":0.9421,"onlyGrows":0.0083,"other":0.0149},"onlyGrows":{"reads":0.005,"heightIsSpeed":0.0017,"onlyGrows":0.9884,"other":0.005},"other":{"reads":0.0083,"heightIsSpeed":0.0017,"onlyGrows":0.0017,"other":0.9884}},"shop":{"reads":{"reads":0.9752,"heightIsSpeed":0.0017,"onlyGrows":0.0182,"other":0.005},"heightIsSpeed":{"reads":0.0017,"heightIsSpeed":0.9917,"onlyGrows":0.0017,"other":0.005},"onlyGrows":{"reads":0.0017,"heightIsSpeed":0.0017,"onlyGrows":0.995,"other":0.0017},"other":{"reads":0.0017,"heightIsSpeed":0.005,"onlyGrows":0.005,"other":0.9884}},"train":{"reads":{"reads":0.9967,"heightIsSpeed":0.0017,"other":0.0017},"heightIsSpeed":{"reads":0.0116,"heightIsSpeed":0.728,"other":0.2604},"other":{"reads":0.0017,"heightIsSpeed":0.0017,"other":0.9967}},"bus":{"reads":{"reads":0.9934,"heightIsSpeed":0.0017,"other":0.005},"heightIsSpeed":{"reads":0.0017,"heightIsSpeed":0.9569,"other":0.0415},"other":{"reads":0.0017,"heightIsSpeed":0.0017,"other":0.9967}},"hill":{"reads":{"reads":0.995,"heightIsSpeed":0.0017,"picture":0.0017,"other":0.0017},"heightIsSpeed":{"reads":0.005,"heightIsSpeed":0.9884,"picture":0.005,"other":0.0017},"picture":{"reads":0.0017,"heightIsSpeed":0.0083,"picture":0.9851,"other":0.005},"other":{"reads":0.0017,"heightIsSpeed":0.0017,"picture":0.0017,"other":0.995}},"valley":{"reads":{"reads":0.9917,"heightIsSpeed":0.0017,"picture":0.0017,"other":0.005},"heightIsSpeed":{"reads":0.0017,"heightIsSpeed":0.9917,"picture":0.005,"other":0.0017},"picture":{"reads":0.0017,"heightIsSpeed":0.0083,"picture":0.9818,"other":0.0083},"other":{"reads":0.005,"heightIsSpeed":0.0083,"picture":0.0017,"other":0.9851}},"ice":{"waits":{"waits":0.9354,"alwaysHotter":0.0613,"stateSets":0.0017,"other":0.0017},"alwaysHotter":{"waits":0.0712,"alwaysHotter":0.9156,"stateSets":0.0116,"other":0.0017},"stateSets":{"waits":0.0513,"alwaysHotter":0.0646,"stateSets":0.8725,"other":0.0116},"other":{"waits":0.0017,"alwaysHotter":0.005,"stateSets":0.0017,"other":0.9917}},"kettle":{"waits":{"waits":0.8692,"alwaysHotter":0.1242,"stateSets":0.005,"other":0.0017},"alwaysHotter":{"waits":0.0315,"alwaysHotter":0.9553,"stateSets":0.0083,"other":0.005},"stateSets":{"waits":0.0116,"alwaysHotter":0.0745,"stateSets":0.9056,"other":0.0083},"other":{"waits":0.005,"alwaysHotter":0.005,"stateSets":0.0017,"other":0.9884}},"journey":{"waits":{"waits":0.8858,"alwaysHotter":0.1109,"stateSets":0.0017,"other":0.0017},"alwaysHotter":{"waits":0.0745,"alwaysHotter":0.9222,"stateSets":0.0017,"other":0.0017},"stateSets":{"waits":0.0281,"alwaysHotter":0.1076,"stateSets":0.8626,"other":0.0017},"other":{"waits":0.005,"alwaysHotter":0.005,"stateSets":0.0017,"other":0.9884}},"freezer":{"waits":{"waits":0.9553,"alwaysHotter":0.0381,"stateSets":0.005,"other":0.0017},"alwaysHotter":{"waits":0.0844,"alwaysHotter":0.9056,"stateSets":0.0083,"other":0.0017},"stateSets":{"waits":0.0381,"alwaysHotter":0.0546,"stateSets":0.899,"other":0.0083},"other":{"waits":0.005,"alwaysHotter":0.005,"stateSets":0.005,"other":0.9851}},"tin":{"waits":{"waits":0.9387,"alwaysHotter":0.0546,"stateSets":0.005,"other":0.0017},"alwaysHotter":{"waits":0.0348,"alwaysHotter":0.9421,"stateSets":0.0215,"other":0.0017},"stateSets":{"waits":0.0546,"alwaysHotter":0.048,"stateSets":0.8957,"other":0.0017},"other":{"waits":0.0083,"alwaysHotter":0.0017,"stateSets":0.0017,"other":0.9884}},"casting":{"waits":{"waits":0.9255,"alwaysHotter":0.0712,"stateSets":0.0017,"other":0.0017},"alwaysHotter":{"waits":0.1175,"alwaysHotter":0.8758,"stateSets":0.0017,"other":0.005},"stateSets":{"waits":0.0381,"alwaysHotter":0.0447,"stateSets":0.9123,"other":0.005},"other":{"waits":0.0017,"alwaysHotter":0.005,"stateSets":0.0017,"other":0.9917}},"lamp":{"sameAll":{"sameAll":0.8149,"currentUsed":0.0545,"neverReturns":0.0017,"squeeze":0.1273,"other":0.0017},"currentUsed":{"sameAll":0.0248,"currentUsed":0.9636,"neverReturns":0.0083,"squeeze":0.0017,"other":0.0017},"neverReturns":{"sameAll":0.0017,"currentUsed":0.0512,"neverReturns":0.9339,"squeeze":0.0017,"other":0.0116},"squeeze":{"sameAll":0.0281,"currentUsed":0.0479,"neverReturns":0.005,"squeeze":0.9174,"other":0.0017},"other":{"sameAll":0.0083,"currentUsed":0.0083,"neverReturns":0.0017,"squeeze":0.0017,"other":0.9802}},"pair":{"sameAll":{"sameAll":0.9339,"currentUsed":0.0479,"neverReturns":0.0017,"squeeze":0.0149,"other":0.0017},"currentUsed":{"sameAll":0.0248,"currentUsed":0.9504,"neverReturns":0.0182,"squeeze":0.005,"other":0.0017},"neverReturns":{"sameAll":0.0149,"currentUsed":0.1008,"neverReturns":0.8744,"squeeze":0.0017,"other":0.0083},"squeeze":{"sameAll":0.1074,"currentUsed":0.1438,"neverReturns":0.0017,"squeeze":0.7455,"other":0.0017},"other":{"sameAll":0.005,"currentUsed":0.0083,"neverReturns":0.0083,"squeeze":0.005,"other":0.9736}},"trio":{"sameAll":{"sameAll":0.957,"currentUsed":0.0281,"neverReturns":0.0017,"squeeze":0.0116,"other":0.0017},"currentUsed":{"sameAll":0.0149,"currentUsed":0.9669,"neverReturns":0.0116,"squeeze":0.005,"other":0.0017},"neverReturns":{"sameAll":0.0579,"currentUsed":0.2595,"neverReturns":0.6793,"squeeze":0.0017,"other":0.0017},"squeeze":{"sameAll":0.1207,"currentUsed":0.2033,"neverReturns":0.0017,"squeeze":0.6727,"other":0.0017},"other":{"sameAll":0.0083,"currentUsed":0.005,"neverReturns":0.005,"squeeze":0.005,"other":0.9769}},"motor":{"sameAll":{"sameAll":0.9438,"currentUsed":0.0248,"neverReturns":0.0017,"squeeze":0.0281,"other":0.0017},"currentUsed":{"sameAll":0.0116,"currentUsed":0.9736,"neverReturns":0.0116,"squeeze":0.0017,"other":0.0017},"neverReturns":{"sameAll":0.0083,"currentUsed":0.1273,"neverReturns":0.8612,"squeeze":0.0017,"other":0.0017},"squeeze":{"sameAll":0.0843,"currentUsed":0.1835,"neverReturns":0.005,"squeeze":0.7256,"other":0.0017},"other":{"sameAll":0.0083,"currentUsed":0.0017,"neverReturns":0.005,"squeeze":0.005,"other":0.9802}},"branch":{"sameAll":{"sameAll":0.6772,"currentUsed":0.3162,"neverReturns":0.005,"other":0.0017},"currentUsed":{"sameAll":0.0248,"currentUsed":0.9354,"neverReturns":0.0381,"other":0.0017},"neverReturns":{"sameAll":0.0017,"currentUsed":0.0579,"neverReturns":0.9387,"other":0.0017},"other":{"sameAll":0.0017,"currentUsed":0.0017,"neverReturns":0.0017,"other":0.995}},"fork":{"sameAll":{"sameAll":0.8545,"currentUsed":0.0777,"neverReturns":0.0017,"squeeze":0.0645,"other":0.0017},"currentUsed":{"sameAll":0.0182,"currentUsed":0.9769,"neverReturns":0.0017,"squeeze":0.0017,"other":0.0017},"neverReturns":{"sameAll":0.1107,"currentUsed":0.3322,"neverReturns":0.5504,"squeeze":0.0017,"other":0.005},"squeeze":{"sameAll":0.1471,"currentUsed":0.276,"neverReturns":0.038,"squeeze":0.5306,"other":0.0083},"other":{"sameAll":0.0017,"currentUsed":0.0017,"neverReturns":0.0017,"squeeze":0.0017,"other":0.9934}},"probe":{"pushChanges":{"pushChanges":0.9934,"speedIsPush":0.005,"other":0.0017},"speedIsPush":{"pushChanges":0.0149,"speedIsPush":0.9834,"other":0.0017},"other":{"pushChanges":0.0083,"speedIsPush":0.005,"other":0.9867}},"coast":{"pushChanges":{"pushChanges":0.9851,"speedIsPush":0.0017,"runsOut":0.0083,"other":0.005},"speedIsPush":{"pushChanges":0.0017,"speedIsPush":0.8659,"runsOut":0.0811,"other":0.0513},"runsOut":{"pushChanges":0.0447,"speedIsPush":0.0017,"runsOut":0.952,"other":0.0017},"other":{"pushChanges":0.0083,"speedIsPush":0.0017,"runsOut":0.0017,"other":0.9884}},"pulses":{"pushChanges":{"pushChanges":0.9387,"speedIsPush":0.0017,"runsOut":0.0579,"other":0.0017},"speedIsPush":{"pushChanges":0.0017,"speedIsPush":0.7235,"runsOut":0.0877,"other":0.1871},"runsOut":{"pushChanges":0.0149,"speedIsPush":0.0017,"runsOut":0.9818,"other":0.0017},"other":{"pushChanges":0.005,"speedIsPush":0.0017,"runsOut":0.0017,"other":0.9917}},"puck":{"pushChanges":{"pushChanges":0.9586,"speedIsPush":0.0083,"runsOut":0.0315,"other":0.0017},"speedIsPush":{"pushChanges":0.0182,"speedIsPush":0.952,"runsOut":0.0215,"other":0.0083},"runsOut":{"pushChanges":0.0149,"speedIsPush":0.005,"runsOut":0.9785,"other":0.0017},"other":{"pushChanges":0.0083,"speedIsPush":0.0017,"runsOut":0.005,"other":0.9851}},"trolley":{"pushChanges":{"pushChanges":0.9967,"speedIsPush":0.0017,"other":0.0017},"speedIsPush":{"pushChanges":0.0116,"speedIsPush":0.9867,"other":0.0017},"other":{"pushChanges":0.0017,"speedIsPush":0.005,"other":0.9934}},"cable":{"pushChanges":{"pushChanges":0.9917,"speedIsPush":0.0017,"runsOut":0.005,"other":0.0017},"speedIsPush":{"pushChanges":0.0017,"speedIsPush":0.856,"runsOut":0.0877,"other":0.0546},"runsOut":{"pushChanges":0.0712,"speedIsPush":0.0017,"runsOut":0.9255,"other":0.0017},"other":{"pushChanges":0.0017,"speedIsPush":0.0017,"runsOut":0.0017,"other":0.995}}};
+
+</script><script>// Decides what to ask next, bets on the student's next drawing before naming a belief, then
+// builds a lesson for each wrong belief and retests it on a scene the student has not seen.
+(function (root) {
+  const E = typeof module !== "undefined" ? require("./engine.js") : root.Engine;
+  const CONFUSION = typeof module !== "undefined" ? require("./confusion.js") : root.CONFUSION;
+  const SURE = 0.88, MAX_PER_FAMILY = 5, GIVE_UP = 3;
+  // People use different rules in different settings, so one drawing never settles the matter.
+  const SLIP = 0.15;
+  const PRIOR = {
+    carry: { newton: 0.4, usedUp: 0.15, straightDown: 0.15, leftBehind: 0.1, slope: 0.1, other: 0.1 },
+    curve: { newton: 0.4, keepsCurving: 0.3, flungOut: 0.2, other: 0.1 },
+    graph: { reads: 0.4, heightIsSpeed: 0.2, onlyGrows: 0.15, picture: 0.15, other: 0.1 },
+    heat: { waits: 0.4, alwaysHotter: 0.3, stateSets: 0.2, other: 0.1 },
+    current: { sameAll: 0.35, currentUsed: 0.25, neverReturns: 0.15, squeeze: 0.15, other: 0.1 },
+    push: { pushChanges: 0.35, speedIsPush: 0.3, runsOut: 0.25, other: 0.1 },
+  };
+  const FAMILIES = Object.keys(PRIOR), RIGHT = E.RIGHT;
+  const normal = (b) => {
+    const t = Object.values(b).reduce((s, v) => s + v, 0);
+    return Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v / t]));
+  };
+  const top = (b) => Object.entries(b).sort((x, y) => y[1] - x[1])[0];
+  const entropy = (b) => -Object.values(b).reduce((s, v) => s + (v > 0 ? v * Math.log2(v) : 0), 0);
+
+  function update(belief, reading, scene) {
+    const like = Object.fromEntries(reading.laws.map((l) => [l.id, l.weight]));
+    for (const [id, twin] of Object.entries(E.SCENES[scene].as || {})) like[id] = like[twin];
+    like.other = reading.none;
+    const mean = Object.values(like).reduce((s, v) => s + v, 0) / Object.keys(like).length;
+    return normal(Object.fromEntries(Object.entries(belief).map(([id, p]) => [id, p * ((1 - SLIP) * like[id] + SLIP * mean)])));
+  }
+
+  // Expected drop in uncertainty, from how often each rule's drawings are read as each other rule.
+  function worth(scene, belief) {
+    const outcomes = {};
+    for (const [law, p] of Object.entries(belief))
+      for (const [seen, q] of Object.entries(CONFUSION[scene][law] || CONFUSION[scene][E.SCENES[scene].as[law]])) (outcomes[seen] ??= {})[law] = p * q;
+    let after = 0;
+    for (const joint of Object.values(outcomes)) {
+      const total = Object.values(joint).reduce((s, v) => s + v, 0);
+      if (total > 0) after += total * entropy(normal(joint));
+    }
+    return entropy(belief) - after;
+  }
+
+  class Agent {
+    constructor(families = FAMILIES) {
+      this.families = families;
+      this.belief = structuredClone(PRIOR);
+      this.settled = {};
+      this.history = [];
+      this.lessons = null;
+      this.step = this.choose();
+    }
+    lawCount(family) {
+      return Object.keys(E.LAWS[family]).length;
+    }
+    asked(family) {
+      return this.history.filter((h) => h.family === family && h.type !== "retest");
+    }
+    questions(family) {
+      const used = new Set(this.history.map((h) => h.scene + h.mirror)), scenes = new Set(this.history.map((h) => h.scene));
+      return Object.keys(E.SCENES).filter((s) => E.SCENES[s].family === family)
+        .flatMap((scene) => (E.isGraph(scene) ? [false] : [false, true]).map((mirror) => ({ scene, mirror, fresh: !scenes.has(scene) })))
+        .filter((q) => !used.has(q.scene + q.mirror));
+    }
+    choose() {
+      let best = null;
+      for (const family of this.families) {
+        if (this.settled[family]) continue;
+        const [law, p] = top(this.belief[family]);
+        for (const q of this.questions(family)) {
+          const fits = law !== "other" && E.lawsFor(q.scene).includes(law);
+          const value = worth(q.scene, this.belief[family]) + (q.fresh ? 0.05 : 0) + (p > SURE && (fits || law === "other") ? 1 : 0);
+          if (!best || value > best.value + 1e-9) best = { ...q, family, value, bet: p > SURE && fits ? this.bet(family, law, q.scene) : null };
+        }
+      }
+      if (best) return { type: "ask", ...best };
+      this.lessons ??= this.families.filter((f) => ![RIGHT[f], "other", "mixed"].includes(this.settled[f].law)).map((family) => ({ family, law: this.settled[family].law, done: false }));
+      const lesson = this.lessons.find((l) => !l.done);
+      return lesson ? { type: "lesson", ...lesson, example: this.asked(lesson.family).findLast((h) => h.top === lesson.law) } : { type: "done" };
+    }
+    bet(family, law, scene) {
+      const seen = this.asked(family).filter((h) => h.reading.laws.some((l) => l.id === law)).map((h) => h.reading.laws.find((l) => l.id === law)).sort((a, b) => a.gap - b.gap)[0];
+      return { law, path: E.lawPath(scene, law, seen.params) };
+    }
+    answer(drawn) {
+      const step = this.step;
+      if (step.type !== "ask" && step.type !== "retest") throw new Error("nothing was asked");
+      const { family, scene, mirror } = step;
+      const line = mirror ? drawn.map(([x, y]) => [10 - x, y]) : drawn;
+      const reading = E.read(scene, line);
+      const alone = update(PRIOR[family], reading, scene);
+      const entry = { type: step.type, family, scene, mirror, drawn: line, reading, top: top(alone)[0], alone, bet: step.bet || null, won: null };
+      this.history.push(entry);
+      if (step.type === "retest") {
+        const lesson = this.lessons.find((l) => l.family === family);
+        const still = alone[lesson.law];
+        lesson.done = true;
+        // A rule that draws the same line as the real one here can't be told from it, so it counts with it.
+        const real = Object.keys(alone).filter((id) => id === RIGHT[family] || E.SCENES[scene].as?.[id] === RIGHT[family]).reduce((s, id) => s + alone[id], 0);
+        lesson.result = real > 0.7 ? "changed" : still > 0.5 ? "same" : "unclear";
+      } else {
+        this.belief[family] = update(this.belief[family], reading, scene);
+        const [law, p] = top(this.belief[family]);
+        if (entry.bet) entry.won = entry.top === entry.bet.law;
+        if (entry.won && law === entry.bet.law && p > SURE) this.settled[family] = { law, p };
+        // Some rules show in only two scenes, so once both agree there is nothing left to bet on.
+        else if (p > SURE && law !== "other" && this.asked(family).filter((h) => h.top === law).length > 1 && !this.questions(family).some((q) => E.lawsFor(q.scene).includes(law))) this.settled[family] = { law, p };
+        else if (law === "other" && p > SURE && this.asked(family).length >= GIVE_UP) this.settled[family] = { law, p };
+        else if (this.asked(family).length >= MAX_PER_FAMILY) this.settled[family] = { law: law === "other" ? "other" : "mixed", p };
+      }
+      this.step = this.choose();
+      return entry;
+    }
+    retest() {
+      const { family, law } = this.step, shows = (q) => E.lawsFor(q.scene).includes(law);
+      const seen = this.asked(family).filter(shows).map(({ scene, mirror }) => ({ scene, mirror, fresh: false }));
+      const q = this.questions(family).filter(shows).sort((a, b) => b.fresh - a.fresh)[0] || seen[0];
+      return (this.step = { type: "retest", family, ...q, bet: null });
+    }
+  }
+  // A finished worksheet: every line at once, so the rule must explain at least two of them.
+  function judge(family, lines) {
+    let belief = PRIOR[family];
+    const tops = lines.map(({ scene, path }) => {
+      const reading = E.read(scene, path);
+      belief = update(belief, reading, scene);
+      return top(update(PRIOR[family], reading, scene))[0];
+    });
+    const [law, p] = top(belief);
+    return p > SURE && tops.filter((t) => t === law).length > 1 ? law : lines.length < 3 ? null : law === "other" ? "other" : "mixed";
+  }
+  const api = { Agent, judge, PRIOR, update, worth, top };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.WrongUniverse = api;
+})(typeof window === "undefined" ? globalThis : window);
+</script><script>// Finds a worksheet in a phone photo and turns each pencil line back into a path in scene units.
+// Everything runs on the device: a photo in, points out.
+(function (root) {
+  const E = typeof module !== "undefined" ? require("./engine.js") : root.Engine;
+  // The printed page, in millimetres. app.js draws it from these same numbers.
+  const PAGE = { w: 210, h: 297, corners: [[12, 12], [198, 12], [198, 285], [12, 285]], mark: 9, bits: [[28, 12], [40, 12], [52, 12], [64, 12]] };
+  const BOX = { w: 88, h: 52.8, at: [0, 1, 2].flatMap((r) => [[14, 50 + 78 * r], [108, 50 + 78 * r]]) };
+  const TOPICS = ["carry", "curve", "graph", "heat", "current", "push"];
+  const sheet = (family) => {
+    const scenes = Object.keys(E.SCENES).filter((s) => E.SCENES[s].family === family);
+    return scenes.length === 6 ? scenes.map((scene) => ({ scene, mirror: false })) : [false, true].flatMap((mirror) => scenes.map((scene) => ({ scene, mirror })));
+  };
+  const PX = 8, INK = 0.3;
+
+  // Share of the local paper brightness that is missing, so shadows don't count as pencil.
+  function darkness({ width: w, height: h, data }) {
+    const T = Math.max(16, Math.round(Math.max(w, h) / 40)), cols = Math.ceil(w / T), rows = Math.ceil(h / T), white = new Float32Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const hist = new Uint32Array(256);
+      let n = 0;
+      for (let y = Math.max(0, r * T - T); y < Math.min(h, r * T + 2 * T); y += 2) for (let x = Math.max(0, c * T - T); x < Math.min(w, c * T + 2 * T); x += 2) { hist[data[y * w + x]]++; n++; }
+      let k = 255, seen = 0;
+      while (k > 1 && (seen += hist[k]) < n * 0.2) k--;
+      white[r * cols + c] = k;
+    }
+    const out = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const fy = Math.min(rows - 1, Math.max(0, y / T - 0.5)), r = Math.min(rows - 1, Math.floor(fy)), r2 = Math.min(rows - 1, r + 1), v = fy - r;
+      for (let x = 0; x < w; x++) {
+        const fx = Math.min(cols - 1, Math.max(0, x / T - 0.5)), c = Math.floor(fx), c2 = Math.min(cols - 1, c + 1), u = fx - c;
+        const p = (white[r * cols + c] * (1 - u) + white[r * cols + c2] * u) * (1 - v) + (white[r2 * cols + c] * (1 - u) + white[r2 * cols + c2] * u) * v;
+        out[y * w + x] = Math.max(0, 1 - data[y * w + x] / p);
+      }
+    }
+    return out;
+  }
+  function blobs(on, w, h) {
+    const label = new Int32Array(w * h), list = [], stack = [];
+    for (let s = 0; s < w * h; s++) {
+      if (!on[s] || label[s]) continue;
+      const b = { id: list.length + 1, n: 0, x0: w, x1: 0, y0: h, y1: 0, sx: 0, sy: 0 };
+      list.push(b); label[s] = b.id; stack.push(s);
+      while (stack.length) {
+        const i = stack.pop(), x = i % w, y = (i / w) | 0;
+        b.n++; b.sx += x; b.sy += y; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const X = x + dx, Y = y + dy, j = Y * w + X;
+          if (X >= 0 && Y >= 0 && X < w && Y < h && on[j] && !label[j]) { label[j] = b.id; stack.push(j); }
+        }
+      }
+    }
+    return { label, list };
+  }
+  // The projection that takes page millimetres to photo pixels, from four matching corners.
+  function project(from, to) {
+    const m = from.flatMap(([x, y], i) => [[x, y, 1, 0, 0, 0, -x * to[i][0], -y * to[i][0], to[i][0]], [0, 0, 0, x, y, 1, -x * to[i][1], -y * to[i][1], to[i][1]]]);
+    for (let c = 0; c < 8; c++) {
+      let p = c;
+      for (let r = c; r < 8; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
+      if (Math.abs(m[p][c]) < 1e-9) return null;
+      [m[c], m[p]] = [m[p], m[c]];
+      for (let r = 0; r < 8; r++) if (r !== c) { const f = m[r][c] / m[c][c]; for (let k = c; k < 9; k++) m[r][k] -= f * m[c][k]; }
+    }
+    const h = m.map((row, i) => row[8] / row[i]);
+    return ([x, y]) => { const d = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / d, (h[3] * x + h[4] * y + h[5]) / d]; };
+  }
+  function findPage(dark, w, h) {
+    const { list } = blobs(dark.map((d) => (d > 0.45 ? 1 : 0)), w, h), size = Math.max(w, h);
+    const marks = list.filter((b) => { const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1; return bw > size * 0.008 && bw < size * 0.08 && bw / bh > 0.5 && bw / bh < 2 && b.n / (bw * bh) > 0.55; })
+      .sort((a, b) => b.n - a.n).slice(0, 14).map((b) => [b.sx / b.n, b.sy / b.n]);
+    const at = (p) => { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = Math.round(p[0]) + dx, Y = Math.round(p[1]) + dy; if (X >= 0 && Y >= 0 && X < w && Y < h) { s += dark[Y * w + X]; n++; } } return n ? s / n : 0; };
+    let best = null;
+    // Any two marks could be the top corners; the printed squares beside the first settle it.
+    for (const a of marks) for (const b of marks) for (const c of marks) for (const d of marks) {
+      if (new Set([a, b, c, d]).size < 4) continue;
+      const turn = (p, q, r) => (q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0]);
+      const area = turn(a, b, c) / 2 + turn(c, d, a) / 2;
+      if (turn(a, b, c) <= 0 || turn(b, c, d) <= 0 || turn(c, d, a) <= 0 || turn(d, a, b) <= 0 || area < w * h * 0.12 || (best && area < best.area)) continue;
+      const top = Math.hypot(b[0] - a[0], b[1] - a[1]), side = Math.hypot(d[0] - a[0], d[1] - a[1]);
+      if (side / top < 0.9 || side / top > 2.4) continue;
+      const map = project(PAGE.corners, [a, b, c, d]);
+      if (!map || at(map(PAGE.bits[0])) < 0.4 || at(map([20, 12])) > 0.3 || at(map([34, 12])) > 0.3 || at(map([105, 12])) > 0.3) continue;
+      best = { area, map, topic: TOPICS[(at(map(PAGE.bits[1])) > 0.4 ? 1 : 0) + (at(map(PAGE.bits[2])) > 0.4 ? 2 : 0) + (at(map(PAGE.bits[3])) > 0.4 ? 4 : 0)] };
+    }
+    return best;
+  }
+  // The middle of one pencil stroke, walked from the end nearest `from` to the far end.
+  function walk(inside, w, h, cells, from) {
+    const edge = new Map(), key = new Set(cells);
+    let ring = cells.filter((i) => !(key.has(i - 1) && key.has(i + 1) && key.has(i - w) && key.has(i + w)));
+    for (const i of ring) edge.set(i, 1);
+    while (ring.length) { const next = []; for (const i of ring) for (const j of [i - 1, i + 1, i - w, i + w]) if (key.has(j) && !edge.has(j)) { edge.set(j, edge.get(i) + 1); next.push(j); } ring = next; }
+    const spread = (start) => {
+      const cost = new Map([[start, 0]]), prev = new Map(), queue = [[start]];
+      let last = start;
+      for (let c = 0; c < queue.length; c++) for (const i of queue[c] || []) {
+        if (cost.get(i) !== c) continue;
+        last = i;
+        for (const [d, step] of [[1, 2], [-1, 2], [w, 2], [-w, 2], [w + 1, 3], [w - 1, 3], [1 - w, 3], [-1 - w, 3]]) {
+          const j = i + d;
+          if (!key.has(j)) continue;
+          const to = c + step + Math.round(12 / edge.get(j) ** 2);
+          if (to < (cost.get(j) ?? Infinity)) { cost.set(j, to); prev.set(j, i); (queue[to] ??= []).push(j); }
+        }
+      }
+      return { last, prev };
+    };
+    const near = cells.reduce((b, i) => { const d = Math.hypot((i % w) - from[0], ((i / w) | 0) - from[1]); return d < b[0] ? [d, i] : b; }, [Infinity, 0])[1];
+    const { last, prev } = spread(near), path = [];
+    for (let i = last; i !== undefined; i = prev.get(i)) path.push([i % w, (i / w) | 0]);
+    return path.reverse();
+  }
+  function lineIn(dark, w, h, map, box, { scene, mirror }) {
+    const W = Math.round(BOX.w * PX), H = Math.round(BOX.h * PX), rim = 5, on = new Uint8Array(W * H), ink = new Float32Array(W * H), graph = E.isGraph(scene);
+    // Above a graph sits the printed road, and left of it the axis label: no answer can be there.
+    const roof = graph ? H - ((E.AXES.top + 0.2) / 6) * H : 0, wall = graph ? ((E.AXES.left - 0.25) / 10) * W : 0;
+    for (let y = Math.ceil(Math.max(rim, roof)); y < H - rim; y++) for (let x = Math.ceil(Math.max(rim, wall)); x < W - rim; x++) {
+      const [u, v] = map([box[0] + x / PX, box[1] + y / PX]), a = Math.floor(u), b = Math.floor(v);
+      if (a < 0 || b < 0 || a >= w - 1 || b >= h - 1) continue;
+      const f = u - a, g = v - b, i = b * w + a;
+      ink[y * W + x] = (dark[i] * (1 - f) + dark[i + 1] * f) * (1 - g) + (dark[i + w] * (1 - f) + dark[i + w + 1] * f) * g;
+    }
+    // The print is pale, so a dark pencil raises the bar that ink has to pass.
+    const darkest = ink.slice().sort()[Math.round(W * H * 0.996)], bar = Math.max(INK, darkest * 0.55);
+    for (let i = 0; i < W * H; i++) if (ink[i] > bar) on[i] = 1;
+    // Close the small gaps that a light pencil leaves.
+    const thick = new Uint8Array(W * H);
+    for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) if (on[y * W + x]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) thick[(y + dy) * W + x + dx] = 1;
+    const { label, list } = blobs(thick, W, H);
+    let strokes = list.filter((b) => Math.max(b.x1 - b.x0, b.y1 - b.y0) > 3 * PX);
+    if (graph) {
+      // One moment has one height: scraps of the printed axes under or beside a longer stroke are dropped.
+      const shared = (a, b) => (Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) / Math.min(a.x1 - a.x0, b.x1 - b.x0);
+      strokes = strokes.filter((b) => b.x1 > (1.4 / 10) * W && !strokes.some((a) => a.n > b.n && shared(a, b) > 0.4));
+    }
+    if (!strokes.length) return null;
+    const cells = new Map(strokes.map((b) => [b.id, []]));
+    label.forEach((id, i) => cells.get(id)?.push(i));
+    const start = E.SCENES[scene].start || [E.AXES.left, 3], px = (p) => [((mirror ? 10 - p[0] : p[0]) / 10) * W, H - (p[1] / 6) * H];
+    let from = px(start), path = [];
+    const left = [...strokes];
+    while (left.length) {
+      // Graph strokes follow each other in time; a path continues at the nearest stroke.
+      const reach = (b) => (graph ? b.x0 : cells.get(b.id).reduce((m, i) => Math.min(m, Math.hypot((i % W) - from[0], ((i / W) | 0) - from[1])), Infinity));
+      left.sort((a, b) => reach(a) - reach(b));
+      const b = left.shift();
+      if (!graph && reach(b) > (path.length ? 7 : 14) * PX) break;
+      const ys = cells.get(b.id), at = graph ? [b.x0, ys.filter((i) => i % W === b.x0).reduce((s, i, _, a) => s + ((i / W) | 0) / a.length, 0)] : from;
+      path = path.concat(walk(thick, W, H, ys, at));
+      from = path[path.length - 1];
+    }
+    if (path.length < 8 * PX) return null;
+    return path.map(([x, y]) => { const u = (x / W) * 10; return [mirror ? 10 - u : u, ((H - y) / H) * 6]; });
+  }
+  // `image`: { width, height, data } with one brightness byte per pixel. Returns null if no worksheet is in it.
+  function readSheet(image) {
+    const dark = darkness(image), page = findPage(dark, image.width, image.height);
+    if (!page || !page.topic) return null;
+    const lines = sheet(page.topic).map((q, i) => ({ ...q, path: lineIn(dark, image.width, image.height, page.map, BOX.at[i], q) })).filter((l) => l.path);
+    // The strip where the student wrote a class number, so a teacher can tell whose sheet this is.
+    const tag = { width: 256, height: 60, data: new Uint8Array(256 * 60) };
+    for (let y = 0; y < 60; y++) for (let x = 0; x < 256; x++) { const [u, v] = page.map([138 + x / 4, 20 + y / 4]).map(Math.round); tag.data[y * 256 + x] = u >= 0 && v >= 0 && u < image.width && v < image.height ? image.data[v * image.width + u] : 255; }
+    return { family: page.topic, lines, tag };
+  }
+  const api = { PAGE, BOX, TOPICS, sheet, readSheet };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.Paper = api;
+})(typeof window === "undefined" ? globalThis : window);
+</script><script>// Turns a short link into a QR code: byte mode, lowest error level, versions 1 to 5.
+(function (root) {
+  const DATA = [19, 34, 55, 80, 108], CHECK = [7, 10, 15, 20, 26];
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x = x < 128 ? x * 2 : (x * 2) ^ 285; }
+  const times = (a, b) => (a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0);
+
+  function checkBytes(data, n) {
+    let poly = [1];
+    for (let i = 0; i < n; i++) poly = [...poly, 0].map((c, k) => c ^ times(poly[k - 1] || 0, EXP[i]));
+    const rest = [...data, ...Array(n).fill(0)];
+    for (let i = 0; i < data.length; i++) { const f = rest[i]; if (f) poly.forEach((c, k) => { rest[i + k] ^= times(c, f); }); }
+    return rest.slice(data.length);
+  }
+  const MASKS = [(r, c) => (r + c) % 2, (r) => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + Math.floor(c / 3)) % 2, (r, c) => ((r * c) % 2) + ((r * c) % 3), (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2, (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2];
+
+  // How hard a finished code is to scan, by the four rules of the standard.
+  function penalty(m) {
+    const n = m.length, lines = [...m, ...m.map((_, c) => m.map((row) => row[c]))];
+    let score = 0;
+    for (const l of lines) {
+      const s = l.join("");
+      for (const run of s.match(/0+|1+/g)) if (run.length > 4) score += run.length - 2;
+      for (let i = 0; i + 11 <= n; i++) if (["10111010000", "00001011101"].includes(s.slice(i, i + 11))) score += 40;
+    }
+    for (let r = 1; r < n; r++) for (let c = 1; c < n; c++) if (m[r][c] === m[r - 1][c] && m[r][c] === m[r][c - 1] && m[r][c] === m[r - 1][c - 1]) score += 3;
+    return score + 10 * Math.floor(Math.abs((100 * m.flat().filter(Boolean).length) / (n * n) - 50) / 5);
+  }
+
+  // Returns rows of 0 and 1, or null when the text is too long.
+  function qr(text) {
+    const bytes = [...new TextEncoder().encode(text)], v = DATA.findIndex((d) => bytes.length <= d - 2);
+    if (v < 0) return null;
+    const bits = ["0100", bytes.length.toString(2).padStart(8, "0"), ...bytes.map((b) => b.toString(2).padStart(8, "0")), "0000"].join("");
+    const data = bits.match(/.{8}/g).map((b) => parseInt(b, 2));
+    for (let i = 0; data.length < DATA[v]; i++) data.push(i % 2 ? 17 : 236);
+    const stream = [...data, ...checkBytes(data, CHECK[v])].flatMap((b) => [...b.toString(2).padStart(8, "0")].map(Number));
+    const n = 21 + 4 * v, base = Array.from({ length: n }, () => Array(n).fill(null));
+    const put = (r, c, d) => { if (r >= 0 && c >= 0 && r < n && c < n) base[r][c] = d; };
+    const rings = (r0, c0, reach, dark) => { for (let r = -reach; r <= reach; r++) for (let c = -reach; c <= reach; c++) put(r0 + r, c0 + c, +dark(Math.max(Math.abs(r), Math.abs(c)))); };
+    for (let i = 8; i < n - 8; i++) base[6][i] = base[i][6] = +(i % 2 === 0);
+    for (const [r, c] of [[3, 3], [3, n - 4], [n - 4, 3]]) rings(r, c, 4, (d) => d !== 2 && d !== 4);
+    if (v) rings(n - 7, n - 7, 2, (d) => d !== 1);
+    for (let i = 0; i < 9; i++) { base[8][i] ??= 0; base[i][8] ??= 0; if (i < 8) { base[8][n - 1 - i] ??= 0; base[n - 1 - i][8] ??= 0; } }
+    base[n - 8][8] = 1;
+    const free = [];
+    for (let right = n - 1, up = true; right > 0; right -= 2, up = !up) {
+      if (right === 6) right--;
+      for (let i = 0; i < n; i++) for (const c of [right, right - 1]) { const r = up ? n - 1 - i : i; if (base[r][c] === null) free.push([r, c]); }
+    }
+    return MASKS.map((mask, k) => {
+      const m = base.map((row) => [...row]);
+      free.forEach(([r, c], i) => { m[r][c] = (stream[i] || 0) ^ +(mask(r, c) === 0); });
+      let rest = (8 + k) << 10;
+      for (let i = 14; i >= 10; i--) if ((rest >> i) & 1) rest ^= 0x537 << (i - 10);
+      const format = (((8 + k) << 10) | rest) ^ 0x5412, bit = (i) => (format >> i) & 1;
+      for (let i = 0; i < 15; i++) {
+        m[i < 6 ? i : i < 8 ? i + 1 : n - 15 + i][8] = bit(i);
+        m[8][i < 8 ? n - 1 - i : i < 9 ? 7 : 14 - i] = bit(i);
+      }
+      m[n - 8][8] = 1;
+      return [penalty(m), m];
+    }).reduce((a, b) => (b[0] < a[0] ? b : a))[1];
+  }
+  if (typeof module !== "undefined") module.exports = { qr };
+  else root.qr = qr;
+})(typeof window === "undefined" ? globalThis : window);
+</script>
+<script>// Everything the page says about a scene, a rule or a lesson.
+const SCENE_WORDS = {
+  cliff: { ask: "The ball rolls off the edge. Draw the path it takes.", thing: "ball", short: "Rolling ball" },
+  drone: { ask: "A flying drone lets go of a parcel. Draw how the parcel falls.", thing: "parcel", short: "Drone parcel" },
+  runner: { ask: "Someone running lets go of a ball. Draw how the ball falls.", thing: "ball", short: "Runner’s ball" },
+  pipe: { ask: "Seen from above: a ball shoots out of a curved pipe. Draw where it goes.", thing: "ball", short: "Curved pipe" },
+  string: { ask: "Seen from above: a ball is swung round on a string, and the string snaps. Draw where the ball goes.", thing: "ball", short: "Snapped string" },
+  track: { ask: "Seen from above: a ball rolls round a circular track and reaches a gap. Draw where it goes.", thing: "ball", short: "Gap in the track" },
+  walk: { ask: "Someone walks away from home, stops for a while, then walks home faster. Draw their distance from home as time goes by.", short: "Walk and back", up: "distance from home" },
+  shop: { ask: "Someone runs to a shop, then walks straight back home. Draw their distance from home as time goes by.", short: "Run to the shop", up: "distance from home" },
+  train: { ask: "A train leaves a station, waits at the next one, then goes on. Draw its distance from the first station as time goes by.", short: "Train", up: "distance" },
+  bus: { ask: "A bus drives off fast, slows down in traffic, then stops. Draw its distance from the start as time goes by.", short: "Bus in traffic", up: "distance" },
+  hill: { ask: "A cyclist rides over a hill and never changes speed. Draw the distance they have ridden as time goes by.", short: "Over the hill", up: "distance ridden" },
+  valley: { ask: "A cyclist rides through a valley and never changes speed. Draw the distance they have ridden as time goes by.", short: "Through the valley", up: "distance ridden" },
+  ice: { ask: "Ice straight from the freezer is heated steadily until it is warm water. Draw its temperature as time goes by.", short: "Ice on the stove", up: "temperature" },
+  kettle: { ask: "Cold water is heated steadily. It starts to boil and keeps boiling. Draw its temperature as time goes by.", short: "Boiling water", up: "temperature" },
+  journey: { ask: "Ice is heated steadily until it has melted and the water boils. Draw its temperature as time goes by.", short: "Ice to boiling", up: "temperature" },
+  freezer: { ask: "Warm water is put in a freezer until it is very cold ice. Draw its temperature as time goes by.", short: "Water in the freezer", up: "temperature" },
+  tin: { ask: "A block of tin is heated steadily until it is hot liquid metal. Draw its temperature as time goes by.", short: "Melting tin", up: "temperature" },
+  casting: { ask: "Hot liquid tin is left until it is cool solid metal. Draw its temperature as time goes by.", short: "Tin setting hard", up: "temperature" },
+  lamp: { ask: "A battery lights one bulb. Draw how much current flows at each place along the wire.", short: "One bulb", up: "current", across: "along the wire" },
+  pair: { ask: "A battery lights two bulbs, one after the other. Draw how much current flows at each place along the wire.", short: "Two bulbs", up: "current", across: "along the wire" },
+  trio: { ask: "A battery lights three bulbs, one after the other. Draw how much current flows at each place along the wire.", short: "Three bulbs", up: "current", across: "along the wire" },
+  motor: { ask: "A battery drives a motor and then a bulb. Draw how much current flows at each place along the wire.", short: "Motor and bulb", up: "current", across: "along the wire" },
+  branch: { ask: "The wire splits. Each path has one of two equal bulbs. Draw the current at each place along the lower path.", short: "Two paths", up: "current", across: "along the lower path" },
+  fork: { ask: "The wire splits past two equal bulbs, joins again, then lights a third. Draw the current along the lower path.", short: "Split and join", up: "current", across: "along the lower path" },
+  probe: { ask: "A space probe is at rest, far from everything. Its engine then pushes steadily the whole time. Draw its speed as time goes by.", short: "Engine on", up: "speed" },
+  coast: { ask: "A space probe is at rest. Its engine pushes steadily for a while and is then switched off. Draw its speed as time goes by.", short: "Engine off", up: "speed" },
+  pulses: { ask: "A space probe is at rest. Its engine pushes, stops for a while, then pushes again. Draw its speed as time goes by.", short: "Two bursts", up: "speed" },
+  puck: { ask: "A puck has just been hit. It slides on perfectly smooth ice, with no friction and no air. Draw its speed as time goes by.", short: "Puck on ice", up: "speed" },
+  trolley: { ask: "A trolley on a track with no friction is pulled by a cable with a steady force. Draw its speed as time goes by.", short: "Steady pull", up: "speed" },
+  cable: { ask: "A trolley on a track with no friction is pulled steadily, and then the cable snaps. Draw its speed as time goes by.", short: "Snapped cable", up: "speed" },
+};
+// Where each topic sits in Hong Kong's own curriculum documents (S1-3 Science 2025, S4-6 Physics guide).
+const SYLLABUS = { carry: "Hong Kong curriculum: S4–6 Physics, projectile motion", curve: "Hong Kong curriculum: S4–6 Physics, uniform circular motion", graph: "Hong Kong curriculum: S1–3 Science, distance–time graphs", heat: "Hong Kong curriculum: S1–3 Science, temperature–time graphs", current: "Hong Kong curriculum: S1–3 Science, current in series circuits", push: "Hong Kong curriculum: S1–3 Science, speed–time graphs and unbalanced forces" };
+const FAMILY_WORDS = { carry: "Things that fall while moving", curve: "Things that leave a curve", graph: "Motion graphs", heat: "Melting and boiling", current: "Current in a circuit", push: "Pushes and speed" };
+const RULE_WORDS = {
+  newton: { name: "Newton’s rule", says: "A moving thing keeps its motion until something pushes it." },
+  reads: { name: "The graph tells the trip", says: "Higher means further away, steeper means faster, flat means stopped." },
+  heightIsSpeed: {
+    name: "Higher means faster", says: "When something speeds up the line sits higher, and when it stops the line drops to zero.",
+    real: "Watch the orange traveller: it does what your graph says, so it jumps between places. On a distance graph, height says where it is. How steep the line is says how fast it goes.",
+    idea: "Stopping doesn’t send you back to the start, so the line can’t fall to zero. It stays level.",
+    home: "Put a strip of tape on the floor. Walk away from it, stop, then come back faster, while a friend calls out your distance every second. Plot the numbers.",
+  },
+  onlyGrows: {
+    name: "Distance only goes up", says: "Every step adds distance, even on the way home.",
+    real: "Watch the orange traveller: it never comes home. This graph asks how far from home they are, not how far their feet have gone.",
+    idea: "Coming home makes the distance from home smaller, so the line has to come down, all the way to zero.",
+    home: "Tie a string to a door handle and hold the loose end. Walk away, then walk back. Watch the length between you and the door shrink.",
+  },
+  picture: {
+    name: "The graph is a picture of the road", says: "The line goes up where the road goes up, and down where it goes down.",
+    real: "Watch the orange traveller: it rolls backwards halfway through. The road goes up and down, but the distance ridden keeps growing by the same amount each second.",
+    idea: "The bottom of the graph is time, not the road. A steady speed makes a straight line, whatever the road looks like.",
+    home: "Walk up and down some stairs at a steady pace, counting every step out loud each second. Plot the count against time and see whether it ever goes down.",
+  },
+  waits: { name: "Temperature waits for the change", says: "While something melts, boils or freezes, its temperature stays level." },
+  alwaysHotter: {
+    name: "Heat always changes the temperature", says: "As long as heat goes in or out, the temperature keeps moving.",
+    real: "Look at the pots. While solid and liquid are both there, or while it boils, the green line stays level, even though the heat never stops.",
+    idea: "Melting and boiling need heat of their own. Until the change is finished, no heat is left over to raise the temperature.",
+    home: "Stir ice cubes in a glass of water with a kitchen thermometer in it. Read it every two minutes until the last ice is gone.",
+  },
+  stateSets: {
+    name: "Each state has its own temperature", says: "The solid is at one temperature and the liquid at another, so it jumps when the state changes.",
+    real: "Look at the first and last pots. Before the change the green line is already moving, and during the change it stays level. The orange line does the opposite.",
+    idea: "Ice can be colder than its melting point, and water can be at any temperature between freezing and boiling.",
+    home: "Hold a kitchen thermometer that reads below zero against ice fresh from the freezer. Read it again after five minutes, before the ice melts.",
+  },
+  sameAll: { name: "Current is the same all the way round", says: "What flows into a bulb flows out of it. It only divides where the wire divides." },
+  currentUsed: {
+    name: "Current gets used up", says: "Each bulb uses some of the current, so less comes out than went in.",
+    real: "Watch the orange dots: less flows out than in, so they would have to pile up at the bulb. The green ones all come out again.",
+    idea: "The bulb takes energy from the current, not the current itself.",
+    home: "Light two equal bulbs one after the other with one battery. If current were used up, the second would be dimmer. Then swap them.",
+  },
+  neverReturns: {
+    name: "Nothing comes back", says: "The last bulb takes all the current, and the wire home is empty.",
+    real: "Watch the orange dots: they all stop at the last bulb. The green ones keep going, back to the battery.",
+    idea: "Current is a flow round a loop. If nothing left the bulb, nothing could enter it either.",
+    home: "Light a bulb with a battery and two wires. Take away the wire that goes back to the battery and see what the bulb does.",
+  },
+  squeeze: {
+    name: "Bulbs slow the current down", says: "The current is weaker inside the bulb and recovers after it.",
+    real: "Watch the orange dots: fewer pass through the bulb than arrive, and more appear from nowhere behind it. The green flow is the same inside the bulb.",
+    idea: "A bulb does make the current smaller, but it does so everywhere in the loop at once.",
+    home: "Count people passing a narrow door for one minute, on both sides and in the doorway. All three counts are the same.",
+  },
+  pushChanges: { name: "A push changes the speed", says: "While something pushes, the speed keeps growing. When nothing pushes, the speed stays as it is." },
+  speedIsPush: {
+    name: "Speed follows the push", says: "A steady push gives a steady speed, and when the push ends the thing stops.",
+    real: "The orange one has speed only while it is pushed, and never gains more. The green one gains speed for as long as it is pushed, and keeps it when the push ends.",
+    idea: "A push doesn’t hold a speed up. It adds to the speed, moment after moment. With no friction, nothing takes that speed away again.",
+    home: "Slide a coin across a smooth table. Your finger stops pushing the moment you let go. See whether the coin stops at that same moment.",
+  },
+  runsOut: {
+    name: "Things slow down by themselves", says: "When nothing pushes a moving thing, it slowly runs out of motion.",
+    real: "Watch the orange one: it gets slower with nothing there to slow it. The green one keeps exactly the speed it had when the push ended.",
+    idea: "On Earth things slow down because friction and air push back on them. Take those away and nothing is left to slow them.",
+    home: "Slide an ice cube across a carpet, then a wooden table, then a wet baking tray. The less the surface rubs, the further it goes.",
+  },
+  usedUp: {
+    name: "Motion gets used up", says: "A push carries a thing along until it runs out, and only then does it fall.",
+    real: "It falls from the very first moment, and it never stops moving sideways. The green dots are equal moments apart: look how evenly their lines are spaced on the ground.",
+    idea: "Nothing is pushing it backwards, so its sideways motion has no reason to run out.",
+    home: "Roll a ball off a table while someone films from the side in slow motion. Pause the film as it falls and check whether it ever stops moving sideways.",
+  },
+  straightDown: {
+    name: "Letting go stops the motion", says: "Once nothing carries it, a thing drops straight down from where it was.",
+    real: "It was already moving when it was let go, and letting go doesn’t take that motion away. The green dots are equal moments apart: it moves sideways by the same amount each time.",
+    idea: "Letting go removes the hand, not the motion.",
+    home: "Walk steadily and let a rolled-up sock drop when your hand is right above a plate. See whether it lands on the plate or past it.",
+  },
+  leftBehind: {
+    name: "Dropped things get left behind", says: "The carrier moves on and the dropped thing falls backwards.",
+    real: "It keeps moving forward with whoever dropped it. It only looks left behind if you watch the carrier instead of the ground.",
+    idea: "For it to go backwards, something would have to push it backwards.",
+    home: "Walk at a steady pace, drop a soft ball from your hip and keep walking. See whether it lands behind you or beside you.",
+  },
+  slope: {
+    name: "Falling follows a straight slope", says: "A thing heads straight for where it will land.",
+    real: "Its sideways speed stays the same while its fall gets faster and faster. So the path starts flat and gets steeper all the way down.",
+    idea: "A straight slope would need a fall that never speeds up.",
+    home: "Toss a soft ball gently sideways in front of a wall while someone films. Pause the film a few times and mark where the ball is.",
+  },
+  keepsCurving: {
+    name: "Curved motion keeps curving", says: "A thing that was moving in a curve remembers the curve.",
+    real: "It leaves in a straight line, in the direction it was going at that instant. Something was turning it all the time, and now that has let go.",
+    idea: "Turning needs a push from the side, all the way round. No push, no turn.",
+    home: "Cut a quarter out of a paper plate’s rim, lay the plate flat and roll a marble round the inside. Watch it leave through the gap.",
+  },
+  flungOut: {
+    name: "Curves fling things outward", says: "Leaving a curve throws a thing to the outside.",
+    real: "It carries on in a straight line, in the direction it was already going. It only gets further from the circle because the circle bends away from it.",
+    idea: "The push in a circle points inward. Nothing pushes outward, so nothing can fling it out.",
+    home: "Cut a quarter out of a paper plate’s rim, lay the plate flat and roll a marble round the inside. Draw a line along the path it leaves by.",
+  },
+  mixed: { name: "More than one rule", says: "Your lines followed different rules in different scenes." },
+  other: { name: "A rule I don’t know", says: "Your lines kept following something, but it isn’t one of the rules I can recognise yet." },
+};
+</script><script>// Traditional Chinese for every line on the page. {0} marks a value. Not yet checked by a native reader.
+const ZH = {
+  "For teachers": "教師專用", "Back to drawing": "返回畫圖", "What I’m working out": "我的推理過程", "Draw again": "重畫", "That’s my path": "這就是我的路徑", "Next": "下一步",
+  "In a few words, why does it go that way? You can skip this.": "用幾個字說說，為甚麼會這樣走？可以略過。",
+  "Visit another universe": "看看另一個宇宙", "Each of these is a rule that people really use.": "以下每一條，都是真的有人相信的規則。",
+  "Your results code": "你的結果代碼", "It holds your drawings, the rules I found and anything you typed. It has no name in it, and nothing is sent anywhere unless you share it.": "代碼包含你的畫、我找到的規則和你輸入的文字。當中沒有姓名；除非你自己分享，否則不會傳送到任何地方。",
+  "Copy code": "複製代碼", "Share": "分享", "Start over": "重新開始", "Copied.": "已複製。", "The code is selected. Copy it by hand.": "代碼已選取，請自行複製。",
+  "See which universe your class lives in.": "看看你的班級活在哪個宇宙。", "Paste your students’ results codes here, all at once.": "把學生的結果代碼一次過貼在這裡。",
+  "The ball rolls off the edge. Draw the path it takes.": "球滾出邊緣。畫出它的路徑。", "A flying drone lets go of a parcel. Draw how the parcel falls.": "飛行中的無人機放開包裹。畫出包裹怎樣落下。",
+  "Someone running lets go of a ball. Draw how the ball falls.": "有人一邊跑一邊放開手中的球。畫出球怎樣落下。", "Seen from above: a ball shoots out of a curved pipe. Draw where it goes.": "從上往下看：球從彎管射出。畫出它往哪裡去。",
+  "Seen from above: a ball is swung round on a string, and the string snaps. Draw where the ball goes.": "從上往下看：繫着繩的球在轉圈，繩子突然斷了。畫出球往哪裡去。", "Seen from above: a ball rolls round a circular track and reaches a gap. Draw where it goes.": "從上往下看：球沿圓形軌道滾動，來到缺口。畫出它往哪裡去。",
+  "ball": "球", "parcel": "包裹", "Rolling ball": "滾動的球", "Drone parcel": "無人機包裹", "Runner’s ball": "跑步者的球", "Curved pipe": "彎管", "Snapped string": "斷繩", "Gap in the track": "軌道缺口",
+  "Things that fall while moving": "一邊移動一邊落下的物體", "Things that leave a curve": "離開彎路的物體",
+  "Newton’s rule": "牛頓的規則", "A moving thing keeps its motion until something pushes it.": "運動中的物體會保持原來的運動，直到有東西推它。",
+  "Motion gets used up": "運動會用完", "A push carries a thing along until it runs out, and only then does it fall.": "推力帶着物體前進，用完之後物體才會落下。",
+  "It falls from the very first moment, and it never stops moving sideways. The green dots are equal moments apart: look how evenly their lines are spaced on the ground.": "它從第一刻就開始落下，而且一直沒有停止橫向移動。綠點之間相隔的時間相同：看看地面上的線有多平均。",
+  "Nothing is pushing it backwards, so its sideways motion has no reason to run out.": "沒有東西把它往後推，所以橫向運動沒有理由會用完。",
+  "Roll a ball off a table while someone films from the side in slow motion. Pause the film as it falls and check whether it ever stops moving sideways.": "讓球滾出桌邊，請人從側面拍攝慢動作影片。在球落下時暫停，看看它有沒有停止橫向移動。",
+  "Letting go stops the motion": "一放手，運動就停止", "Once nothing carries it, a thing drops straight down from where it was.": "沒有東西帶着它，物體就會從原處垂直落下。",
+  "It was already moving when it was let go, and letting go doesn’t take that motion away. The green dots are equal moments apart: it moves sideways by the same amount each time.": "放手時它已經在移動，放手並不會拿走這個運動。綠點之間相隔的時間相同：每次橫移的距離都一樣。",
+  "Letting go removes the hand, not the motion.": "放手拿走的是手，不是運動。",
+  "Walk steadily and let a rolled-up sock drop when your hand is right above a plate. See whether it lands on the plate or past it.": "以穩定的步速走路，當手剛好在碟子正上方時，放開一隻捲好的襪子。看看它落在碟上，還是落在碟子前方。",
+  "Dropped things get left behind": "掉下的東西會留在後面", "The carrier moves on and the dropped thing falls backwards.": "帶着它的人繼續前進，掉下的東西會向後落。",
+  "It keeps moving forward with whoever dropped it. It only looks left behind if you watch the carrier instead of the ground.": "它會和放手的人一起繼續向前。只有當你看着那個人而不是看着地面時，它才像是留在後面。",
+  "For it to go backwards, something would have to push it backwards.": "要它向後走，就必須有東西把它往後推。",
+  "Walk at a steady pace, drop a soft ball from your hip and keep walking. See whether it lands behind you or beside you.": "以穩定的步速走路，在腰間放開一個軟球，然後繼續走。看看它落在你身後，還是落在你身旁。",
+  "Falling follows a straight slope": "落下時走直斜線", "A thing heads straight for where it will land.": "物體會直直地朝着落點前進。",
+  "Its sideways speed stays the same while its fall gets faster and faster. So the path starts flat and gets steeper all the way down.": "它的橫向速度不變，落下的速度卻越來越快。所以路徑開始時平緩，之後越來越陡。",
+  "A straight slope would need a fall that never speeds up.": "要走直斜線，落下的速度就不能增加。",
+  "Toss a soft ball gently sideways in front of a wall while someone films. Pause the film a few times and mark where the ball is.": "在牆前輕輕橫拋一個軟球，請人拍攝。多次暫停影片，標出球的位置。",
+  "Curved motion keeps curving": "轉彎的東西會繼續轉彎", "A thing that was moving in a curve remembers the curve.": "沿彎路移動過的物體會記住那個彎。",
+  "It leaves in a straight line, in the direction it was going at that instant. Something was turning it all the time, and now that has let go.": "它會沿着那一刻的方向直線離開。之前一直有東西令它轉彎，現在那東西放開了。",
+  "Turning needs a push from the side, all the way round. No push, no turn.": "轉彎時，每一刻都需要側面的推力。沒有推力，就不會轉彎。",
+  "Cut a quarter out of a paper plate’s rim, lay the plate flat and roll a marble round the inside. Watch it leave through the gap.": "把紙碟的邊剪去四分之一，平放在桌上，讓彈珠沿着內邊滾動。看看它怎樣從缺口離開。",
+  "Curves fling things outward": "彎路會把東西甩出去", "Leaving a curve throws a thing to the outside.": "物體離開彎路時，會被拋向外側。",
+  "It carries on in a straight line, in the direction it was already going. It only gets further from the circle because the circle bends away from it.": "它會沿着原來的方向直線前進。它離圓圈越來越遠，只是因為圓圈自己彎開了。",
+  "The push in a circle points inward. Nothing pushes outward, so nothing can fling it out.": "轉圈時的推力指向圓心。沒有東西向外推，所以不會有東西把它甩出去。",
+  "Cut a quarter out of a paper plate’s rim, lay the plate flat and roll a marble round the inside. Draw a line along the path it leaves by.": "把紙碟的邊剪去四分之一，平放在桌上，讓彈珠沿着內邊滾動。畫出它離開時的路線。",
+  "More than one rule": "不只一條規則", "Your lines followed different rules in different scenes.": "你在不同情境中用了不同的規則。",
+  "A rule I don’t know": "我不認識的規則", "Your lines kept following something, but it isn’t one of the rules I can recognise yet.": "你的線像是依循某個想法，但不是我目前認得的規則。",
+  "My bet is sealed": "我已封好預測", "My bet, drawn before yours": "我的預測，比你先畫好",
+  "Same idea, new scene.": "同一個概念，新的情境。", "Draw what you think happens now.": "畫出你現在認為會發生的事。", "Question {0}: checking the lesson": "第 {0} 題：檢查學習成果", "I picked a scene you have seen least, so you can’t copy the last answer.": "我選了你最少見過的情境，這樣你就不能照抄上次的答案。",
+  "I’ve already drawn what I think you’ll draw.": "我已經畫好了我認為你會畫的線。", "Now draw yours, and we’ll open mine.": "現在畫你的，然後揭開我的。", "Question {0}: a bet": "第 {0} 題：打賭", "If I understand your rule, I can draw your line before you do.": "如果我真的明白你的規則，就能比你先畫出你的線。",
+  "Start at the {0} and draw with your finger or mouse. A shaky line is fine.": "從{0}開始，用手指或滑鼠畫。線條抖一點也沒關係。", "Question {0}: {1}": "第 {0} 題：{1}", "I know {0} rules people use here. This scene separates them best.": "這類問題，我認識 {0} 條人們會用的規則。這個情境最能分辨它們。",
+  "{0} This scene separates them best.": "{0}這個情境最能分辨它們。", "{0} rules still fit you.": "還有 {0} 條規則符合你。", "One rule is ahead, but not by enough.": "有一條規則領先，但還不夠確定。",
+  "Start your line at the {0}.": "請從{0}開始畫。", "Start at the {0}.": "請從{0}開始畫。", "Happy with it?": "滿意嗎？", "That line is too short to read. Draw the whole path.": "這條線太短，我看不懂。請畫出整條路徑。",
+  "You moved universe.": "你換了一個宇宙。", "Your old rule is still in charge.": "舊規則仍然在作主。", "I can’t tell yet.": "我還不能確定。",
+  "That line follows the real rule. One line isn’t proof, so try it again in a few days.": "這條線符合真實的規則。一條線不算證明，過幾天再試一次吧。", "Your line still says “{0}”. That’s normal: these rules are hard to shift. Try the home experiment.": "你的線仍然在說「{0}」。這很正常，這些想法很難改變。試試在家做那個實驗。", "That line isn’t your old rule, but it isn’t the real one either.": "這條線不是你的舊規則，但也不是真實的規則。",
+  "Lesson checked": "已檢查學習成果", "The new line follows the real rule.": "新的線符合真實的規則。", "The old rule came back.": "舊規則又回來了。", "The new line fits neither.": "新的線兩者都不符合。",
+  "You already have this one right.": "這方面你已經想對了。", "In your universe, {0}.": "在你的宇宙裡，{0}。", "{0}. Two of your lines follow it, and none of the other scenes can test it.": "{0}。你有兩條線符合它，其他情境無法再測試。", "I won. In your universe, {0}.": "我贏了。在你的宇宙裡，{0}。", "You don’t use just one rule here.": "你在這裡不只用一條規則。", "I don’t know your rule.": "我不認識你的規則。", "{0} I won’t guess.": "{0}我不會亂猜。",
+  "Rule found": "找到規則", "No rule named": "沒有說出規則", "{0}. I drew your line before you did.": "{0}。我比你先畫出了你的線。", "I asked {0} times and I’m not sure, so I’m not naming one.": "我問了 {0} 次仍不確定，所以不下結論。",
+  "I lost that bet.": "這次我賭輸了。", "Close, but not close enough for me to be sure.": "很接近，但還不足以讓我確定。", "You drew something I didn’t expect, so I’ll keep asking.": "你畫的跟我預料的不同，所以我會繼續問。", "Bet lost": "賭輸了", "Your line followed a different rule from the one I bet on.": "你的線跟我預測的規則不同。", "Your line was close to my bet, but I’m still not sure.": "你的線接近我的預測，但我仍不確定。", "Bet not settled": "未能定論",
+  "I think I know your rule.": "我想我知道你的規則了。", "I won’t say it yet. I’ll bet on your next line first.": "先不說。我會先預測你的下一條線。", "One idea stands out": "有一個想法特別突出", "A lucky guess is easy, so I’ll test it with a bet.": "碰巧猜中很容易，所以我用打賭來驗證。",
+  "That fits more than one rule.": "這條線符合不只一條規則。", "I have a hunch, but I’m not sure yet.": "我有一點頭緒，但還不確定。", "That line doesn’t match a rule I know.": "這條線不符合我認識的規則。", "I’ll ask in a way that tells them apart.": "我會換一個能分辨它們的問題。", "Still unsure": "仍未確定",
+  "Your universe, next to the real one.": "你的宇宙，與真實宇宙並排。", "This one is yours.": "這是你的宇宙。", "{0}: {1}": "{0}：{1}", "Run the real one": "播放真實的宇宙", "Building your lesson": "為你準備課堂", "It starts from the line you drew for “{0}”.": "從你在「{0}」畫的線開始。",
+  "Try a new scene": "試試新情境", "Orange is your universe. Green is the real one.": "橙色是你的宇宙，綠色是真實的宇宙。", "Why": "為甚麼", "Check it at home": "在家驗證",
+  "After the lesson, the next line followed the real rule.": "課堂之後，下一條線符合真實的規則。", "After the lesson, the old rule came back.": "課堂之後，舊規則又回來了。", "After the lesson, the next line fitted neither rule.": "課堂之後，下一條線兩條規則都不符合。",
+  "You already live in this universe.": "你本來就活在這個宇宙。", "This is the universe you believed in.": "這就是你相信的宇宙。", "Some of your rules are still a mystery to me.": "你有些規則，我還猜不透。", "At home: {0}": "在家試試：{0}", "Orange: {0} Green: the real one.": "橙色：{0}綠色：真實的宇宙。",
+  "I can’t find a results code in that. Codes start with WU1.": "找不到結果代碼。代碼以 WU1 開頭。", "{0} student read.": "已讀取 {0} 位學生。", "{0} students read.": "已讀取 {0} 位學生。", "{0} {1} code is damaged, probably cut off when copied.": "{0}有 {1} 個代碼損壞，可能是複製時不完整。", "{0} {1} codes are damaged, probably cut off when copied.": "{0}有 {1} 個代碼損壞，可能是複製時不完整。",
+  "Your next lesson": "你的下一課", "Start with “{0}”": "先處理「{0}」", "{0} of {1} holds it. {2}": "{1} 人中有 {0} 人這樣想。{2}", "{0} of {1} hold it. {2}": "{1} 人中有 {0} 人這樣想。{2}", "Do this in class": "課堂活動", "Then explain": "然後解釋", "Pair students who disagree": "讓想法不同的學生配對", "{0} with {1}": "{0} 號配 {1} 號", "{0}. Let each pair argue before you run the experiment.": "{0}。做實驗之前，先讓每組辯論。",
+  "I found no wrong rule that I can name in these results.": "在這些結果中，我沒有找到能說出名稱的錯誤規則。", "Each student": "每位學生", "Student {0}": "學生 {0}", "{0}: {1}.": "{0}：{1}。", "In their words: “{0}”": "學生的話：「{0}」", "Orange lines came before a lesson, green lines after it.": "橙線畫於課堂之前，綠線畫於課堂之後。", "Print or save as PDF": "列印或儲存為 PDF",
+  "Someone walks away from home, stops for a while, then walks home faster. Draw their distance from home as time goes by.": "有人從家裡走出去，停了一會，然後用較快的速度走回家。畫出他離家的距離怎樣隨時間變化。", "Walk and back": "走出去再回家", "distance from home": "離家的距離",
+  "Someone runs to a shop, then walks straight back home. Draw their distance from home as time goes by.": "有人跑去商店，然後馬上走路回家。畫出他離家的距離怎樣隨時間變化。", "Run to the shop": "跑去商店",
+  "A train leaves a station, waits at the next one, then goes on. Draw its distance from the first station as time goes by.": "列車離開車站，在下一站等候，然後繼續前進。畫出它離第一個車站的距離怎樣隨時間變化。", "Train": "列車", "distance": "距離",
+  "A bus drives off fast, slows down in traffic, then stops. Draw its distance from the start as time goes by.": "巴士快速開出，遇上塞車而減慢，最後停下。畫出它離起點的距離怎樣隨時間變化。", "Bus in traffic": "塞車的巴士",
+  "A cyclist rides over a hill and never changes speed. Draw the distance they have ridden as time goes by.": "單車手騎過一座山，速度一直不變。畫出他騎過的距離怎樣隨時間變化。", "Over the hill": "騎過山坡", "distance ridden": "騎過的距離",
+  "A cyclist rides through a valley and never changes speed. Draw the distance they have ridden as time goes by.": "單車手騎過一個山谷，速度一直不變。畫出他騎過的距離怎樣隨時間變化。", "Through the valley": "穿過山谷",
+  "time": "時間", "Motion graphs": "運動圖像",
+  "The graph tells the trip": "圖像說出旅程", "Higher means further away, steeper means faster, flat means stopped.": "越高代表越遠，越陡代表越快，水平代表停下。",
+  "Higher means faster": "越高代表越快", "When something speeds up the line sits higher, and when it stops the line drops to zero.": "物體加快時線就升高，停下時線就跌到零。",
+  "Watch the orange traveller: it does what your graph says, so it jumps between places. On a distance graph, height says where it is. How steep the line is says how fast it goes.": "看看橙色的旅人：它照着你的圖像走，所以會在不同地方之間跳來跳去。在距離圖上，高度代表位置，斜度才代表快慢。",
+  "Stopping doesn’t send you back to the start, so the line can’t fall to zero. It stays level.": "停下來不會令你回到起點，所以線不會跌到零，而是保持水平。",
+  "Put a strip of tape on the floor. Walk away from it, stop, then come back faster, while a friend calls out your distance every second. Plot the numbers.": "在地上貼一條膠紙。從那裡走開，停下，再快步走回來，請朋友每秒說出你的距離。把數字畫成圖。",
+  "Distance only goes up": "距離只會增加", "Every step adds distance, even on the way home.": "每走一步都增加距離，回家時也一樣。",
+  "Watch the orange traveller: it never comes home. This graph asks how far from home they are, not how far their feet have gone.": "看看橙色的旅人：它永遠回不了家。這個圖問的是他離家多遠，不是他一共走了多遠。",
+  "Coming home makes the distance from home smaller, so the line has to come down, all the way to zero.": "回家時，離家的距離會變小，所以線必須下降，一直回到零。",
+  "Tie a string to a door handle and hold the loose end. Walk away, then walk back. Watch the length between you and the door shrink.": "把繩子綁在門把上，拿着另一端。走開，再走回來。看看你和門之間的長度怎樣縮短。",
+  "The graph is a picture of the road": "圖像就是道路的樣子", "The line goes up where the road goes up, and down where it goes down.": "道路上升，線就上升；道路下降，線就下降。",
+  "Watch the orange traveller: it rolls backwards halfway through. The road goes up and down, but the distance ridden keeps growing by the same amount each second.": "看看橙色的旅人：它走到一半就倒退。道路有高有低，但騎過的距離每秒都增加同樣多。",
+  "The bottom of the graph is time, not the road. A steady speed makes a straight line, whatever the road looks like.": "圖的橫軸是時間，不是道路。速度不變就會畫出直線，不論道路是甚麼樣子。",
+  "Walk up and down some stairs at a steady pace, counting every step out loud each second. Plot the count against time and see whether it ever goes down.": "以穩定的步速上下樓梯，每秒大聲數出走了多少級。把數目和時間畫成圖，看看它有沒有下降。",
+  "Start at the left and draw with your finger or mouse. A shaky line is fine.": "從左邊開始，用手指或滑鼠畫。線條抖一點也沒關係。", "Start your line at the left of the graph.": "請從圖的左邊開始畫。", "Next topic: {0}": "下一個主題：{0}",
+  "Hong Kong curriculum: S4–6 Physics, projectile motion": "香港課程：中四至中六物理，拋體運動", "Hong Kong curriculum: S4–6 Physics, uniform circular motion": "香港課程：中四至中六物理，勻速圓周運動", "Hong Kong curriculum: S1–3 Science, distance–time graphs": "香港課程：中一至中三科學，距離－時間線圖", "Hong Kong curriculum: S1–3 Science, temperature–time graphs": "香港課程：中一至中三科學，溫度－時間線圖", "Hong Kong curriculum: S1–3 Science, current in series circuits": "香港課程：中一至中三科學，串聯電路的電流",
+  "A push changes the speed": "推力改變速率",
+  "While something pushes, the speed keeps growing. When nothing pushes, the speed stays as it is.": "有東西推動時，速率會一直增加。沒有東西推動時，速率保持不變。",
+  "Speed follows the push": "速率跟着推力走",
+  "A steady push gives a steady speed, and when the push ends the thing stops.": "穩定的推力帶來穩定的速率；推力一停，物體就停下。",
+  "The orange one has speed only while it is pushed, and never gains more. The green one gains speed for as long as it is pushed, and keeps it when the push ends.": "橙色的物體只在被推動時才有速率，而且不會再增加。綠色的物體在被推動時一直加快，推力結束後仍保持當時的速率。",
+  "A push doesn’t hold a speed up. It adds to the speed, moment after moment. With no friction, nothing takes that speed away again.": "推力不是用來維持速率的，而是每一刻都令速率增加。沒有摩擦，就沒有東西會把速率拿走。",
+  "Slide a coin across a smooth table. Your finger stops pushing the moment you let go. See whether the coin stops at that same moment.": "在光滑的桌面上推出一枚硬幣。手指放開的一刻，就不再推它。看看硬幣是不是也在那一刻停下。",
+  "Things slow down by themselves": "物體會自己慢下來",
+  "When nothing pushes a moving thing, it slowly runs out of motion.": "沒有東西推動時，運動中的物體會慢慢用完它的運動。",
+  "Watch the orange one: it gets slower with nothing there to slow it. The green one keeps exactly the speed it had when the push ended.": "看看橙色的物體：沒有東西令它減慢，它卻越來越慢。綠色的物體一直保持推力結束時的速率。",
+  "On Earth things slow down because friction and air push back on them. Take those away and nothing is left to slow them.": "在地球上，物體會慢下來，是因為摩擦和空氣把它往後推。沒有了這些，就沒有東西令它減慢。",
+  "Slide an ice cube across a carpet, then a wooden table, then a wet baking tray. The less the surface rubs, the further it goes.": "讓一塊冰先後滑過地毯、木桌和濕的烤盤。表面越光滑，冰就滑得越遠。",
+  "Pushes and speed": "推力與速率",
+  "speed": "速率",
+  "push": "推動",
+  "Hong Kong curriculum: S1–3 Science, speed–time graphs and unbalanced forces": "香港課程：中一至中三科學，速率－時間線圖與不平衡的力",
+  "A space probe is at rest, far from everything. Its engine then pushes steadily the whole time. Draw its speed as time goes by.": "太空探測器靜止在遠離一切的太空中，然後引擎一直以相同的力推動。畫出它的速率怎樣隨時間變化。",
+  "A space probe is at rest. Its engine pushes steadily for a while and is then switched off. Draw its speed as time goes by.": "太空探測器本來靜止。引擎穩定地推動一會，然後關掉。畫出它的速率怎樣隨時間變化。",
+  "A space probe is at rest. Its engine pushes, stops for a while, then pushes again. Draw its speed as time goes by.": "太空探測器本來靜止。引擎推動一會，停一會，再推動。畫出它的速率怎樣隨時間變化。",
+  "A puck has just been hit. It slides on perfectly smooth ice, with no friction and no air. Draw its speed as time goes by.": "冰球剛被擊出，在完全光滑的冰面上滑行，沒有摩擦，也沒有空氣。畫出它的速率怎樣隨時間變化。",
+  "A trolley on a track with no friction is pulled by a cable with a steady force. Draw its speed as time goes by.": "小車在沒有摩擦的軌道上，被繩索以穩定的力拉動。畫出它的速率怎樣隨時間變化。",
+  "A trolley on a track with no friction is pulled steadily, and then the cable snaps. Draw its speed as time goes by.": "小車在沒有摩擦的軌道上被穩定地拉動，然後繩索突然斷了。畫出它的速率怎樣隨時間變化。",
+  "Engine on": "引擎開着",
+  "Engine off": "引擎關掉",
+  "Two bursts": "推動兩次",
+  "Puck on ice": "冰面上的冰球",
+  "Steady pull": "穩定的拉力",
+  "Snapped cable": "斷了的繩索",
+  "Send on WhatsApp": "用 WhatsApp 傳送", "Post to Google Classroom": "發佈到 Google Classroom", "Show QR code": "顯示二維碼", "Hide QR code": "隱藏二維碼", "Science check: {0}. Draw a few lines, then send me your results code.": "科學小測試：{0}。畫幾條線，然後把結果代碼傳給我。", "Science check: {0}": "科學小測試：{0}", "Save this check": "儲存這次測試", "Save it now, ask again after the lesson, and see what moved. Only class totals are kept, in this browser. No drawings and no names.": "現在儲存，課堂之後再測一次，看看有甚麼改變。只在這個瀏覽器保存全班的總數，不保存畫和姓名。", "Class": "班別", "What moved": "有甚麼改變", "Saved in this browser.": "已儲存在這個瀏覽器。", "This browser doesn’t allow saving. Print or download the results instead.": "這個瀏覽器不允許儲存。請改為列印或下載結果。", "There is no result to save yet.": "還沒有可以儲存的結果。", "One check so far. Ask again after the lesson and save it under the same class name.": "目前只有一次測試。課堂之後再測一次，用相同的班別名稱儲存。", "Real rule: {0}% before, {1}% now. “{2}”: {3}% before, {4}% now.": "真實的規則：之前 {0}%，現在 {1}%。「{2}」：之前 {3}%，現在 {4}%。", "Real rule: {0}% before, {1}% now.": "真實的規則：之前 {0}%，現在 {1}%。", "This compares class totals, not the same student with themselves.": "這裡比較的是全班總數，不是同一位學生前後的改變。", "Delete these checks": "刪除這些測試", "Download as a spreadsheet": "下載試算表", "Student": "學生", "Topic": "課題", "Rule": "規則", "Real rule?": "是真實的規則嗎？", "After the lesson": "課堂之後", "In their words": "學生的說法", "yes": "是", "no": "否", "not sure": "不確定",
+  "1. Set a check": "1. 準備測試", "Print it for a class with no devices, or send the link.": "沒有裝置的班級可以列印，或者把連結傳給學生。", "Print the worksheet": "列印工作紙", "Copy student link": "複製學生連結",
+  "2. Read the answers": "2. 讀取答案", "Photograph the filled-in worksheets, one per photo. The photos are read on this device and never leave it.": "拍下填好的工作紙，每張相片一張紙。相片只在這部裝置上讀取，不會傳送出去。", "Add worksheet photos": "加入工作紙相片", "Remove worksheets": "移除工作紙",
+  "Reading photo {0} of {1}…": "正在讀取第 {0} 張相片，共 {1} 張…", "{0} worksheet read.": "已讀取 {0} 張工作紙。", "{0} worksheets read.": "已讀取 {0} 張工作紙。",
+  "{0} I couldn’t find a worksheet in {1} photo. Get all four corner squares in the picture.": "{0}有 {1} 張相片找不到工作紙。請把四個角的方塊都拍進相片。", "{0} I couldn’t find a worksheet in {1} photos. Get all four corner squares in each picture.": "{0}有 {1} 張相片找不到工作紙。請把四個角的方塊都拍進每張相片。",
+  "Draw one dark line in each box. Leave a box empty if you have no idea.": "每格用深色筆畫一條線。沒有想法可以留空。", "Class number (not your name):": "學號（不要寫姓名）：", "Class number on the worksheet": "工作紙上的學號", "too few lines to tell": "線太少，無法判斷",
+  "Ice straight from the freezer is heated steadily until it is warm water. Draw its temperature as time goes by.": "剛從冰箱取出的冰被穩定加熱，直到變成暖水。畫出它的溫度怎樣隨時間變化。",
+  "Ice on the stove": "爐上的冰",
+  "temperature": "溫度",
+  "Cold water is heated steadily. It starts to boil and keeps boiling. Draw its temperature as time goes by.": "冷水被穩定加熱，開始沸騰，並一直沸騰。畫出它的溫度怎樣隨時間變化。",
+  "Boiling water": "沸騰的水",
+  "Ice is heated steadily until it has melted and the water boils. Draw its temperature as time goes by.": "冰被穩定加熱，直到完全熔化，水也沸騰。畫出溫度怎樣隨時間變化。",
+  "Ice to boiling": "由冰到沸騰",
+  "Warm water is put in a freezer until it is very cold ice. Draw its temperature as time goes by.": "把暖水放進冰格，直到變成很冷的冰。畫出它的溫度怎樣隨時間變化。",
+  "Water in the freezer": "冰格裡的水",
+  "A block of tin is heated steadily until it is hot liquid metal. Draw its temperature as time goes by.": "一塊錫被穩定加熱，直到變成高溫的液態金屬。畫出它的溫度怎樣隨時間變化。",
+  "Melting tin": "熔化的錫",
+  "Hot liquid tin is left until it is cool solid metal. Draw its temperature as time goes by.": "高溫的液態錫放在一旁，直到變成冷卻的固態金屬。畫出它的溫度怎樣隨時間變化。",
+  "Tin setting hard": "凝固的錫",
+  "A battery lights one bulb. Draw how much current flows at each place along the wire.": "電池點亮一個燈泡。畫出導線上每個位置的電流有多大。",
+  "One bulb": "一個燈泡",
+  "current": "電流",
+  "along the wire": "沿着導線的位置",
+  "A battery lights two bulbs, one after the other. Draw how much current flows at each place along the wire.": "電池點亮兩個串聯的燈泡。畫出導線上每個位置的電流有多大。",
+  "Two bulbs": "兩個燈泡",
+  "A battery lights three bulbs, one after the other. Draw how much current flows at each place along the wire.": "電池點亮三個串聯的燈泡。畫出導線上每個位置的電流有多大。",
+  "Three bulbs": "三個燈泡",
+  "A battery drives a motor and then a bulb. Draw how much current flows at each place along the wire.": "電池先帶動摩打，再點亮燈泡。畫出導線上每個位置的電流有多大。",
+  "Motor and bulb": "摩打和燈泡",
+  "The wire splits. Each path has one of two equal bulbs. Draw the current at each place along the lower path.": "導線分成兩路，每路各有一個相同的燈泡。畫出沿着下方路徑每個位置的電流。",
+  "Two paths": "兩條路徑",
+  "along the lower path": "沿着下方路徑的位置",
+  "The wire splits past two equal bulbs, joins again, then lights a third. Draw the current along the lower path.": "導線分成兩路，經過兩個相同的燈泡後會合，再點亮第三個燈泡。畫出沿着下方路徑的電流。",
+  "Split and join": "分開再會合",
+  "Melting and boiling": "熔化與沸騰",
+  "Current in a circuit": "電路中的電流",
+  "Temperature waits for the change": "溫度會等狀態改變完成",
+  "While something melts, boils or freezes, its temperature stays level.": "物質熔化、沸騰或凝固時，溫度保持不變。",
+  "Heat always changes the temperature": "有熱就一定改變溫度",
+  "As long as heat goes in or out, the temperature keeps moving.": "只要有熱進出，溫度就會一直改變。",
+  "Look at the pots. While solid and liquid are both there, or while it boils, the green line stays level, even though the heat never stops.": "看看那些鍋。固體和液體同時存在時，或者正在沸騰時，綠線保持水平，雖然熱從沒停過。",
+  "Melting and boiling need heat of their own. Until the change is finished, no heat is left over to raise the temperature.": "熔化和沸騰本身需要熱。在改變完成之前，沒有剩餘的熱可以令溫度上升。",
+  "Stir ice cubes in a glass of water with a kitchen thermometer in it. Read it every two minutes until the last ice is gone.": "把冰塊放進一杯水，插入廚房溫度計並攪拌。每兩分鐘讀一次溫度，直到冰全部熔化。",
+  "Each state has its own temperature": "每種狀態有自己的溫度",
+  "The solid is at one temperature and the liquid at another, so it jumps when the state changes.": "固體是一個溫度，液體是另一個溫度，所以狀態改變時溫度會跳升或跳降。",
+  "Look at the first and last pots. Before the change the green line is already moving, and during the change it stays level. The orange line does the opposite.": "看看第一個和最後一個鍋。狀態改變之前，綠線已經在移動；改變期間，它保持水平。橙線剛好相反。",
+  "Ice can be colder than its melting point, and water can be at any temperature between freezing and boiling.": "冰可以比熔點更冷，水也可以是冰點和沸點之間的任何溫度。",
+  "Hold a kitchen thermometer that reads below zero against ice fresh from the freezer. Read it again after five minutes, before the ice melts.": "用能顯示零下溫度的廚房溫度計貼着剛從冰格取出的冰。五分鐘後，趁冰還沒熔化再讀一次。",
+  "Current is the same all the way round": "整個迴路的電流都一樣",
+  "What flows into a bulb flows out of it. It only divides where the wire divides.": "流進燈泡多少，就流出多少。只有在導線分開的地方，電流才會分開。",
+  "Current gets used up": "電流會被用掉",
+  "Each bulb uses some of the current, so less comes out than went in.": "每個燈泡都用掉一些電流，所以流出的比流入的少。",
+  "Watch the orange dots: less flows out than in, so they would have to pile up at the bulb. The green ones all come out again.": "看看橙色的點：流出的比流入的少，所以它們只能堆在燈泡前。綠色的點全部都流出來。",
+  "The bulb takes energy from the current, not the current itself.": "燈泡取走的是電流帶來的能量，不是電流本身。",
+  "Light two equal bulbs one after the other with one battery. If current were used up, the second would be dimmer. Then swap them.": "用一個電池點亮兩個相同的串聯燈泡。如果電流會被用掉，第二個應該較暗。然後把它們對調。",
+  "Nothing comes back": "沒有電流流回去",
+  "The last bulb takes all the current, and the wire home is empty.": "最後一個燈泡用掉所有電流，回去的導線是空的。",
+  "Watch the orange dots: they all stop at the last bulb. The green ones keep going, back to the battery.": "看看橙色的點：它們全部停在最後一個燈泡。綠色的點繼續前進，回到電池。",
+  "Current is a flow round a loop. If nothing left the bulb, nothing could enter it either.": "電流是繞着迴路流動的。如果沒有東西離開燈泡，也就沒有東西能進去。",
+  "Light a bulb with a battery and two wires. Take away the wire that goes back to the battery and see what the bulb does.": "用電池和兩條導線點亮燈泡。拿走回到電池的那條導線，看看燈泡會怎樣。",
+  "Bulbs slow the current down": "燈泡會拖慢電流",
+  "The current is weaker inside the bulb and recovers after it.": "燈泡裡的電流較弱，離開後就恢復。",
+  "Watch the orange dots: fewer pass through the bulb than arrive, and more appear from nowhere behind it. The green flow is the same inside the bulb.": "看看橙色的點：通過燈泡的比到達的少，後面又憑空多出來。綠色的流量在燈泡裡也一樣。",
+  "A bulb does make the current smaller, but it does so everywhere in the loop at once.": "燈泡的確會令電流變小，但整個迴路的電流會同時變小。",
+  "Count people passing a narrow door for one minute, on both sides and in the doorway. All three counts are the same.": "數一分鐘內經過窄門的人，在門的兩邊和門口各數一次。三個數目都一樣。",
+};
+</script><script>const { Agent } = WrongUniverse, E = Engine;
+const $ = (id) => document.getElementById(id), LAW_IDS = Object.keys(RULE_WORDS), SCENE_IDS = Object.keys(E.SCENES);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ink = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// The page speaks English unless the reader picks Chinese; T`...` fills values into a translated line.
+let lang = "en";
+const tr = (s) => (lang === "zh" && ZH[s]) || s;
+const T = (parts, ...values) => { const key = parts.reduce((k, p, i) => `${k}{${i - 1}}${p}`); return tr(key).replace(/\{(\d)\}/g, (_, i) => tr(String(values[i]))); };
+const small = (s) => (lang === "zh" ? tr(s) : s[0].toLowerCase() + s.slice(1));
+const el = (tag, text = "", cls = "") => Object.assign(document.createElement(tag), { textContent: tr(String(text)), className: cls });
+const css = ink, RIGHTS = new Set(Object.values(E.RIGHT)), isGraph = E.isGraph;
+const flip = (on) => ([x, y]) => (on ? [10 - x, y] : [x, y]);
+
+// Draws one scene. Paths come in the scene's own frame; `mirror` flips the whole picture.
+function board(canvas, css = ink) {
+  const x = canvas.getContext("2d");
+  let W = 0, H = 0, mirror = false;
+  const px = (p) => { const [a, b] = flip(mirror)(p); return [(a / 10) * W, H - (b / 6) * H]; };
+  function size(w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2)) {
+    W = w; H = h;
+    canvas.width = W * d; canvas.height = H * d;
+    x.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function line(p, color, w, dash) {
+    if (p.length < 2) return;
+    x.save(); x.strokeStyle = color; x.lineWidth = w; x.lineCap = x.lineJoin = "round";
+    if (dash) x.setLineDash(dash);
+    x.beginPath(); p.forEach((q, i) => (i ? x.lineTo(...px(q)) : x.moveTo(...px(q)))); x.stroke(); x.restore();
+  }
+  const pen = line;
+  function dot(p, color, r = 0.16) { x.fillStyle = color; x.beginPath(); x.arc(...px(p), (r / 10) * W, 0, 7); x.fill(); }
+  const arc = (cx, cy, from, to) => Array.from({ length: 41 }, (_, i) => { const a = from + ((to - from) * i) / 40; return [cx + E.RADIUS * Math.cos(a), cy + E.RADIUS * Math.sin(a)]; });
+  // The way the thing arrives, ending at the point where it is let go.
+  function approach(id) {
+    const [a, b] = E.SCENES[id].start, r = E.RADIUS, P = Math.PI;
+    if (E.SCENES[id].family === "carry") return [[a - 1.7, b], [a, b]];
+    return id === "track" ? arc(a, b + r, -P * 1.75, -P / 2) : arc(a - r, b, id === "pipe" ? -P * 1.15 : -P * 1.6, 0);
+  }
+  // A trip's road, above its graph. Position runs from 0 at the start to 1 at the far end.
+  const road = (id, u) => [1 + u * 8.2, (id === "hill" || id === "valley" ? 4.88 : 5.05) + (id === "hill" ? 0.16 - 0.16 * Math.cos(2 * Math.PI * u) : id === "valley" ? 0.16 + 0.16 * Math.cos(2 * Math.PI * u) : 0)];
+  function traveller(id, u, color) { const [a, b] = road(id, u); line([[a, b + 0.12], [a, b + 0.42]], color, W * 0.013); dot([a, b + 0.62], color, 0.13); }
+  function write(text, p, turn = 0) {
+    x.save(); x.fillStyle = css("--dim"); x.font = `600 ${Math.max(11, W * 0.021)}px system-ui,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif`; x.textAlign = turn ? "center" : "right";
+    x.translate(...px(p)); x.rotate(turn); x.fillText(tr(text), 0, 0); x.restore();
+  }
+  const across = (t) => E.AXES.left + t * (E.AXES.right - E.AXES.left), WIRE = 5.2;
+  // Pots over the time axis show what state the thing is really in at that moment.
+  function pots(id) {
+    const u = W / 100, fill = (x0, y0, w, h, color) => { const [a, b] = px([x0, y0 + h]); x.fillStyle = color; x.fillRect(a, b, (w / 10) * W, (h / 6) * H); };
+    for (const [t, solid, liquid, bubbles] of E.SCENES[id].cups) {
+      const c = across(t), b = 4.95;
+      if (liquid) fill(c - 0.36, b, 0.72, 0.5 * liquid, css("--line"));
+      if (solid) for (const k of solid === 1 ? [-0.31, 0.02] : [-0.14]) fill(c + k, b + 0.05 + (solid === 1 ? 0 : 0.12), 0.29, 0.38, css("--dim"));
+      if (bubbles) for (const [p, q] of [[-0.18, 0.12], [0.08, 0.24], [0.2, 0.08], [-0.05, 0.62], [0.16, 0.78]]) dot([c + p, b + q], css("--dim"), 0.045);
+      line([[c - 0.42, b + 0.62], [c - 0.36, b], [c + 0.36, b], [c + 0.42, b + 0.62]], css("--dim"), u * 0.4);
+    }
+  }
+  function part(kind, p) {
+    const u = W / 100; dot(p, css("--dim"), 0.21); dot(p, css("--night"), 0.165);
+    line(kind === "motor" ? [[p[0] - 0.09, p[1] - 0.1], [p[0] - 0.09, p[1] + 0.1], [p[0], p[1] - 0.02], [p[0] + 0.09, p[1] + 0.1], [p[0] + 0.09, p[1] - 0.1]] : [[p[0] - 0.13, p[1]], [p[0] - 0.05, p[1] + 0.09], [p[0] + 0.05, p[1] - 0.09], [p[0] + 0.13, p[1]]], css("--dim"), u * 0.3);
+  }
+  function wire(id) {
+    const { parts, split } = E.SCENES[id], L = css("--line"), w = (W / 100) * 0.6, mid = split && (split[0] + split[1]) / 2;
+    line([[across(0), WIRE], [across(1), WIRE]], L, w);
+    if (split) { line([[across(split[0]), WIRE], [across(split[0]), 5.72], [across(split[1]), 5.72], [across(split[1]), WIRE]], L, w); part("bulb", [across(mid), 5.72]); }
+    for (const [kind, t] of parts) part(kind, [across(t), WIRE]);
+    for (const [s, a] of [[-1, across(0) - 0.35], [1, across(1) + 0.3]]) { line([[a - 0.12, WIRE], [a + 0.12, WIRE]], css("--dim"), w); if (s < 0) line([[a, WIRE - 0.12], [a, WIRE + 0.12]], css("--dim"), w); }
+  }
+  // Charges flow as the graph says. Where the graph loses some, they have nowhere to go and pile up.
+  function charges(id, path, f, color, row) {
+    const real = E.truth(id), high = Math.max(...path.map((p) => p[1])) - E.AXES.bottom || 1, full = Math.max(...real.map((p) => p[1])) - E.AXES.bottom;
+    const flow = (t) => Math.max(0, E.heightAt(path, across(t)) - E.AXES.bottom) / high, fair = (t) => (E.heightAt(real, across(t)) - E.AXES.bottom) / full, y = WIRE + row * 0.17;
+    for (let k = 0; k < 26; k++) { const t = (k / 26 + f * 1.4) % 1; if ((k * 0.618) % 1 < flow(t)) dot([across(t), y], color, 0.055); }
+    for (const [, t] of E.SCENES[id].parts) { const lost = flow(t - 0.09) / fair(t - 0.09) - Math.min(flow(t) / fair(t), flow(t + 0.09) / fair(t + 0.09)); if (lost > 0.12) dot([across(t) - 0.45, y], color, 0.07 + 0.15 * Math.sqrt(lost * f)); }
+  }
+  // Makes the scene behave as a graph says, at moment f.
+  function act(id, path, f, color, row = 0) {
+    const kind = E.SCENES[id].family;
+    if (kind === "graph") traveller(id, position(path, f), color);
+    else if (kind === "push") racer(id, path, f, color, row);
+    else if (kind === "current") charges(id, path, f, color, row);
+    else { const a = across(f), y = E.heightAt(path, a); line([[a, 4.9], [a, y]], color, W * 0.003, [W * 0.006, W * 0.01]); dot([a, 4.85], color, 0.08); }
+  }
+  const pushed = (id, f) => E.SCENES[id].pushes.some(([a, b]) => f >= a && f < b);
+  // A rocket, a puck or a trolley, with its flame or its cable while something pushes it.
+  function body(kind, [a, b], color, on) {
+    const u = (W / 100) * 1.35, line = (p, ...rest) => pen(p.map(([x, y]) => [a + (x - a) * 1.35, b + (y - b) * 1.35]), ...rest);
+    if (kind === "puck") return line([[a - 0.13, b], [a + 0.13, b]], color, u * 1.7);
+    if (kind === "trolley") {
+      line([[a - 0.2, b + 0.04], [a + 0.2, b + 0.04]], color, u * 1.5); dot([a - 0.23, b - 0.14], color, 0.075); dot([a + 0.23, b - 0.14], color, 0.075);
+      if (on) { line([[a + 0.28, b + 0.04], [a + 0.75, b + 0.04]], css("--dim"), u * 0.35); line([[a + 0.64, b + 0.13], [a + 0.76, b + 0.04], [a + 0.64, b - 0.05]], css("--dim"), u * 0.35); }
+      return;
+    }
+    line([[a - 0.14, b], [a + 0.12, b]], color, u * 1.7); line([[a + 0.12, b], [a + 0.26, b]], color, u * 0.8); line([[a - 0.2, b + 0.14], [a - 0.12, b], [a - 0.2, b - 0.14]], color, u * 0.5);
+    if (on) { line([[a - 0.3, b], [a - 0.62, b]], css("--chalk"), u * 0.7); line([[a - 0.3, b + 0.07], [a - 0.48, b + 0.1]], css("--chalk"), u * 0.3); line([[a - 0.3, b - 0.07], [a - 0.48, b - 0.1]], css("--chalk"), u * 0.3); }
+  }
+  // Takes a speed graph at its word: how far the thing has got at moment f.
+  function racer(id, path, f, color, row) {
+    const speed = (t) => Math.max(0, E.heightAt(path, across(t)) - E.AXES.bottom), high = Math.max(0.3, ...path.map((p) => p[1] - E.AXES.bottom));
+    let far = 0;
+    for (let k = 0; k < 50; k++) far += (speed(((k + 0.5) / 50) * f) * f) / 50 / high;
+    body(E.SCENES[id].body, [1.2 + far * 7.6, 5.42 + row * 0.27], color, pushed(id, f));
+  }
+  // Under the lane, a bar marks when something pushes. Before the race, a picture shows each stretch.
+  function lane(id, racing) {
+    const { pushes, body: kind } = E.SCENES[id], u = W / 100, cuts = [...new Set([0, ...pushes.flat(), 1])];
+    for (const [a, b] of pushes) line([[across(a + 0.01), 4.83], [across(b - 0.01), 4.83]], css("--dim"), u * 0.7);
+    if (pushes.length) write("push", [0.95, 4.76]);
+    if (!racing) cuts.slice(1).forEach((b, i) => { const mid = (cuts[i] + b) / 2; body(kind, [across(kind === "puck" ? 0.12 : mid), 5.35], css("--dim"), pushed(id, mid)); });
+    if (kind === "puck" && !racing) for (const k of [0, 0.14, 0.28]) line([[across(0.12) - 0.75 + k, 5.27 + k / 2], [across(0.12) - 0.32, 5.27 + k / 2]], css("--dim"), u * 0.25);
+  }
+  function trip(id, racing) {
+    const { left, right, bottom, top } = E.AXES, u = W / 100, L = css("--line"), kind = E.SCENES[id].family;
+    if (kind === "heat") pots(id); else if (kind === "current") wire(id); else if (kind === "push") lane(id, racing); else line(Array.from({ length: 41 }, (_, i) => road(id, i / 40)), L, u * 0.7);
+    if (id === "walk" || id === "shop") { line([[0.55, 5.06], [0.55, 5.4], [0.8, 5.65], [1.05, 5.4], [1.05, 5.06]], css("--dim"), u * 0.45); }
+    line([[left, top + 0.15], [left, bottom], [right + 0.2, bottom]], css("--axis"), u * 0.45);
+    write(SCENE_WORDS[id].across || "time", [right + 0.2, bottom - 0.5]); write(SCENE_WORDS[id].up, [left - 0.3, (top + bottom) / 2], -Math.PI / 2);
+  }
+  function scene(id, back = 0) {
+    if (isGraph(id)) return trip(id, back);
+    const L = css("--line"), dim = css("--dim"), chalk = css("--chalk"), [a, b] = E.SCENES[id].start, s = a - back, u = W / 100;
+    if (E.SCENES[id].family === "carry") line([[-1, E.GROUND - 0.2], [11, E.GROUND - 0.2]], L, u * 1.2);
+    if (id === "cliff") { x.fillStyle = L; x.beginPath(); [[-1, b - 0.18], [a - 0.05, b - 0.18], [a - 0.05, 0], [-1, 0]].forEach((p, i) => (i ? x.lineTo(...px(p)) : x.moveTo(...px(p)))); x.fill(); }
+    if (id === "drone") { line([[s - 0.6, b + 0.3], [s + 0.6, b + 0.3]], dim, u * 1.6); for (const k of [-0.75, 0.75]) { line([[s + k, b + 0.3], [s + k, b + 0.5]], dim, u * 0.5); line([[s + k - 0.4, b + 0.5], [s + k + 0.4, b + 0.5]], chalk, u * 0.5); } }
+    if (id === "runner") {
+      const g = E.GROUND, t = u * 0.9, h = s - 0.55;
+      line([[h - 0.1, b + 0.65], [h - 0.3, b - 0.9]], dim, t); line([[h - 0.1, b + 0.6], [h + 0.2, b + 0.1], [s, b + 0.1]], dim, t); line([[h - 0.1, b + 0.6], [h - 0.75, b + 0.25], [h - 0.6, b - 0.25]], dim, t);
+      line([[h - 0.3, b - 0.9], [h + 0.45, g + 1.15], [h + 0.3, g - 0.1]], dim, t); line([[h - 0.3, b - 0.9], [h - 0.5, g + 0.95], [h - 1.25, g + 0.55]], dim, t); dot([h + 0.05, b + 1.15], dim, 0.33);
+    }
+    if (id === "pipe" || id === "track") { const p = approach(id); line(p, L, u * 5); line(p, css("--night"), u * 3.4); }
+    if (id === "string") { line(arc(a - E.RADIUS, b, 0, 6.29), L, u * 0.35, [u * 0.6, u * 1.2]); dot([a - E.RADIUS, b], dim, 0.1); }
+  }
+  return { size, line, dot, scene, approach, act, clear: (m) => { mirror = m; x.clearRect(0, 0, W, H); }, unit: () => W / 100, px };
+}
+
+const B = board($("c"));
+let agent, step, mode, raw, drawing, anim, frame = 0, shown, whys, asked, topics;
+
+// Paths made of equal time steps play back in real time; the rest at a steady speed.
+const TIMED = ["newton", "straightDown", "leftBehind"];
+// A temperature line always runs to the end of the clock, going on the way it was going.
+const toEnd = (path, scene) => {
+  const [[a, b], [x, y]] = path.slice(-2), { right, bottom, top } = E.AXES;
+  return ["heat", "push"].includes(E.SCENES[scene].family) && x < right ? [...path, [right, Math.min(top, Math.max(bottom, y + ((y - b) / (x - a || 1)) * (right - x)))]] : path;
+};
+const played = (law, path, scene) => (isGraph(scene) ? E.resample(toEnd(path, scene), 240) : TIMED.includes(law) ? path : E.resample(path, 60));
+const clock = (f) => E.AXES.left + f * (E.AXES.right - E.AXES.left);
+const upTo = (p, f, scene) => (isGraph(scene) ? p.filter(([x], i) => !i || x <= clock(f) + 1e-6) : p.slice(0, Math.max(1, Math.ceil(p.length * f))));
+// Where a traveller is, if a graph is taken at its word: its height as a share of its highest point.
+const position = (path, f) => { const floor = E.AXES.bottom, high = Math.max(...path.map((p) => p[1])) - floor; return Math.min(1, Math.max(0, (E.heightAt(path, clock(f)) - floor) / Math.max(high, 0.3))); };
+
+function paint() {
+  const { scene, mirror } = shown, graph = isGraph(scene), start = E.SCENES[scene].start, u = B.unit(), intro = anim?.kind === "intro" ? anim.at : 1;
+  B.clear(mirror);
+  const carry = E.SCENES[scene].family === "carry";
+  B.scene(scene, carry ? (1 - intro) * 1.7 : +!!shown.tracks?.length);
+  const line = shown.drawn || raw.map(flip(mirror));
+  if (line.length) B.line(line, css("--chalk"), Math.max(2.5, u * 0.35), [2, 8]);
+  for (const t of shown.tracks || []) {
+    const f = t.done && !graph ? 1 : anim?.kind === "run" ? anim.at : 1, p = upTo(t.path, f, scene);
+    if (t.marks && !graph) for (let i = 10; i < p.length; i += 10) {
+      if (carry) B.line([p[i], [p[i][0], E.GROUND - 0.15]], css("--line"), u * 0.22);
+      B.dot(p[i], t.color, 0.09);
+    }
+    B.line(p, t.color, Math.max(3, u * 0.5), t.dash); B.dot(p[p.length - 1], t.color);
+    if (graph) B.act(scene, t.path, f, t.color, shown.tracks.length > 1 ? (t === shown.tracks[0] ? 1 : -1) : 0);
+  }
+  if (shown.tracks?.length) return;
+  if (graph) {
+    // The question may show the trip or the time passing, but never how much current flows.
+    const f = anim?.kind === "story" ? anim.at : 0;
+    if (E.SCENES[scene].family === "graph") B.act(scene, E.truth(scene), f, css("--chalk"));
+    else if (E.SCENES[scene].family === "heat") B.act(scene, [[E.AXES.left, E.AXES.bottom], [E.AXES.right, E.AXES.bottom]], f, css("--chalk"));
+    return;
+  }
+  const way = E.resample(B.approach(scene), 60), at = way[Math.round(59 * intro)];
+  if (scene === "string") B.line([[start[0] - E.RADIUS, start[1]], at], css("--dim"), u * 0.35, intro === 1 ? [u * 0.8, u * 0.9] : null);
+  B.line(way.slice(0, Math.ceil(60 * intro) || 1), css("--dim"), u * 0.25, [1, u * 0.9]);
+  B.dot(at, css("--chalk"));
+}
+function play(kind, ms, then = () => {}) {
+  halt();
+  if (calm) { anim = null; paint(); return then(); }
+  const t0 = performance.now();
+  (function tick(now) {
+    anim = { kind, at: Math.min(1, Math.max(0, (now - t0) / ms)) };
+    paint();
+    if (anim.at < 1) frame = requestAnimationFrame(tick);
+    else { anim = null; then(); }
+  })(t0);
+}
+// The trip keeps replaying while the student thinks, because their graph has to describe it.
+function story() { if (mode === "draw" && isGraph(step.scene) && !["current", "push"].includes(step.family) && !drawing && !calm) play("story", 4200, () => { frame = setTimeout(story, 700); }); }
+function halt() { cancelAnimationFrame(frame); clearTimeout(frame); }
+function say(verdict, text) { $("verdict").textContent = tr(verdict); $("say").textContent = tr(text); }
+function button(label, on = true) { $("main").textContent = tr(label); $("main").disabled = !on; }
+function note(title, text) { const li = el("li", text); li.prepend(el("b", title)); $("notes").prepend(li); }
+const seal = (text, open) => { $("seal").hidden = !text; $("seal").textContent = tr(text || ""); $("seal").classList.toggle("open", !!open); };
+const possible = (family) => Object.values(agent.belief[family]).filter((p) => p > 0.05).length;
+const left = (family) => (possible(family) > 1 ? T`${possible(family)} rules still fit you.` : "One rule is ahead, but not by enough.");
+
+function show(drawn = null, tracks = []) { shown = { scene: step.scene, mirror: step.mirror, drawn, tracks }; }
+// A teacher's link names its topics, as in #t=graph; otherwise the two that need no graph skills.
+const named = () => (/#t=([a-z,]+)/.exec(location.hash)?.[1] || "").split(",").filter((f) => f in FAMILY_WORDS);
+function start() {
+  agent = new Agent(topics); whys = {}; asked = 0;
+  $("notes").replaceChildren(); $("end").hidden = true; $("cols").hidden = false;
+  next();
+}
+function next() {
+  step = agent.step; $("lesson").hidden = $("whyBox").hidden = true; $("why").value = "";
+  if (step.type === "lesson") return teach();
+  if (step.type === "done") return finish();
+  asked++; mode = "draw"; raw = []; show(); langButton();
+  $("c").classList.remove("still"); $("again").hidden = true;
+  $("ask").textContent = tr(SCENE_WORDS[step.scene].ask);
+  seal(step.bet ? "My bet is sealed" : "");
+  const first = !agent.asked(step.family).length;
+  if (step.type === "retest") { say("Same idea, new scene.", "Draw what you think happens now."); note(T`Question ${asked}: checking the lesson`, "I picked a scene you have seen least, so you can’t copy the last answer."); }
+  else if (step.bet) { say("I’ve already drawn what I think you’ll draw.", "Now draw yours, and we’ll open mine."); note(T`Question ${asked}: a bet`, "If I understand your rule, I can draw your line before you do."); }
+  else {
+    say("", isGraph(step.scene) ? "Start at the left and draw with your finger or mouse. A shaky line is fine." : T`Start at the ${SCENE_WORDS[step.scene].thing} and draw with your finger or mouse. A shaky line is fine.`);
+    note(T`Question ${asked}: ${small(SCENE_WORDS[step.scene].short)}`, first ? T`I know ${agent.lawCount(step.family)} rules people use here. This scene separates them best.` : T`${left(step.family)} This scene separates them best.`);
+  }
+  button("That’s my path", false); B.size(); if (isGraph(step.scene)) { anim = null; halt(); paint(); story(); } else play("intro", 900); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+}
+
+const where = (e) => { const r = $("c").getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 10, (1 - (e.clientY - r.top) / r.height) * 6]; };
+$("c").addEventListener("pointerdown", (e) => {
+  if (mode !== "draw" || drawing || !e.isPrimary) return;
+  const p = where(e);
+  if (isGraph(step.scene)) { if (p[0] > E.AXES.left + 1.2 || p[1] > E.AXES.top + 0.4) return say("", "Start your line at the left of the graph."); }
+  else {
+    const s = flip(step.mirror)(E.SCENES[step.scene].start);
+    if (Math.hypot(p[0] - s[0], p[1] - s[1]) > 1.1) return say("", T`Start your line at the ${SCENE_WORDS[step.scene].thing}.`);
+  }
+  $("c").setPointerCapture(e.pointerId); halt(); anim = null; drawing = true; raw = [p]; paint();
+});
+$("c").addEventListener("pointermove", (e) => {
+  if (!drawing || !e.isPrimary) return;
+  const p = where(e), l = raw[raw.length - 1];
+  if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.05) { raw.push(p); paint(); }
+});
+function lift() {
+  if (!drawing) return;
+  drawing = false;
+  const long = E.pathLength(raw) > 1.5;
+  if (!long) raw = [];
+  say("", long ? "Happy with it?" : "That line is too short to read. Draw the whole path.");
+  button("That’s my path", long); $("again").hidden = !long; paint(); story();
+}
+$("c").addEventListener("pointerup", lift);
+$("c").addEventListener("pointercancel", lift);
+$("again").onclick = () => { raw = []; button("That’s my path", false); $("again").hidden = true; say("", isGraph(step.scene) ? "Start your line at the left of the graph." : T`Start at the ${SCENE_WORDS[step.scene].thing}.`); paint(); story(); };
+
+function answer() {
+  const h = agent.answer(raw), settled = agent.settled[h.family], now = agent.step;
+  mode = "shown"; $("c").classList.add("still"); $("again").hidden = true; button("Next", false); say("", "");
+  const law = RULE_WORDS[h.top] && h.top !== "other" ? h.reading.laws.find((l) => l.id === h.top) : null;
+  const tracks = h.bet ? [{ path: played(h.bet.law, h.bet.path, h.scene), color: css("--yours") }] : law ? [{ path: played(law.id, E.lawPath(h.scene, law.id, law.params), h.scene), color: css("--yours") }] : [];
+  show(h.drawn, tracks);
+  if (h.bet) seal("My bet, drawn before yours", true);
+  play("run", !tracks.length ? 300 : isGraph(h.scene) ? 2600 : 1300, () => {
+    button("Next");
+    if (h.type === "retest") {
+      const r = agent.lessons.find((l) => l.family === h.family).result;
+      say({ changed: "You moved universe.", same: "Your old rule is still in charge.", unclear: "I can’t tell yet." }[r],
+        { changed: "That line follows the real rule. One line isn’t proof, so try it again in a few days.", same: T`Your line still says “${small(RULE_WORDS[h.top].name)}”. That’s normal: these rules are hard to shift. Try the home experiment.`, unclear: "That line isn’t your old rule, but it isn’t the real one either." }[r]);
+      return note("Lesson checked", { changed: "The new line follows the real rule.", same: "The old rule came back.", unclear: "The new line fits neither." }[r]);
+    }
+    if (settled) {
+      const w = RULE_WORDS[settled.law], known = !["mixed", "other"].includes(settled.law);
+      if (RIGHTS.has(settled.law)) say("You already have this one right.", w.says);
+      else if (known) say(h.bet ? T`I won. In your universe, ${small(w.name)}.` : T`In your universe, ${small(w.name)}.`, w.says);
+      else say(settled.law === "mixed" ? "You don’t use just one rule here." : "I don’t know your rule.", T`${w.says} I won’t guess.`);
+      return note(known ? "Rule found" : "No rule named", known ? (h.bet ? T`${w.name}. I drew your line before you did.` : T`${w.name}. Two of your lines follow it, and none of the other scenes can test it.`) : T`I asked ${agent.asked(h.family).length} times and I’m not sure, so I’m not naming one.`);
+    }
+    const betNext = now.type === "ask" && now.bet && now.family === h.family;
+    if (h.bet) { say(h.won ? "I can’t tell yet." : "I lost that bet.", h.won ? "Close, but not close enough for me to be sure." : "You drew something I didn’t expect, so I’ll keep asking."); note(h.won ? "Bet not settled" : "Bet lost", h.won ? "Your line was close to my bet, but I’m still not sure." : "Your line followed a different rule from the one I bet on."); }
+    else if (betNext) { say("I think I know your rule.", "I won’t say it yet. I’ll bet on your next line first."); note("One idea stands out", "A lucky guess is easy, so I’ll test it with a bet."); }
+    else { say(law ? (possible(h.family) > 1 ? "That fits more than one rule." : "I have a hunch, but I’m not sure yet.") : "That line doesn’t match a rule I know.", "I’ll ask in a way that tells them apart."); note("Still unsure", left(h.family)); }
+    if (agent.asked(h.family).length === 1) $("whyBox").hidden = false;
+  });
+}
+
+function teach() {
+  const h = step.example || agent.asked(step.family).at(-1), w = RULE_WORDS[step.law], law = h.reading.laws.find((l) => l.id === step.law);
+  mode = "lesson"; seal(""); $("again").hidden = true; $("c").classList.add("still");
+  const mine = { path: played(step.law, E.lawPath(h.scene, step.law, (law || h.reading.laws[0]).params), h.scene), color: css("--yours") };
+  shown = { scene: h.scene, mirror: h.mirror, drawn: h.drawn, tracks: [mine] };
+  $("ask").textContent = tr("Your universe, next to the real one.");
+  say("This one is yours.", T`${w.name}: ${small(w.says)}`);
+  button("Run the real one", false); note("Building your lesson", T`It starts from the line you drew for “${small(SCENE_WORDS[h.scene].short)}”.`);
+  scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); B.size();
+  play("run", isGraph(h.scene) ? 3200 : 1500, () => button("Run the real one"));
+}
+function real() {
+  const w = RULE_WORDS[step.law]; mode = "compared"; button("Try a new scene", false); say("", "");
+  shown.tracks[0].done = true; shown.tracks.push({ path: played(E.RIGHT[step.family], E.truth(shown.scene), shown.scene), color: css("--ours"), marks: true });
+  play("run", isGraph(shown.scene) ? 3600 : 1900, () => {
+    button("Try a new scene"); say("Orange is your universe. Green is the real one.", w.real);
+    $("lesson").replaceChildren(el("dt", "Why"), el("dd", w.idea), el("dt", "Check it at home"), el("dd", w.home)); $("lesson").hidden = false;
+  });
+}
+
+const results = () => ({
+  v: 1,
+  rules: Object.fromEntries(Object.entries(agent.settled).map(([f, s]) => [f, s.law])),
+  lessons: Object.fromEntries((agent.lessons || []).map((l) => [l.family, l.result])),
+  words: whys,
+  lines: agent.history.map((h) => [SCENE_IDS.indexOf(h.scene), +h.mirror, +(h.type === "retest"), E.resample(h.drawn, 12).flatMap(([a, b]) => [Math.round(a * 10), Math.round(b * 10)])]),
+});
+const toCode = (o) => "WU1." + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function fromCode(code) {
+  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.slice(4).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))));
+  const found = Object.keys(FAMILY_WORDS).filter((f) => f in o.rules);
+  if (!found.length || found.some((f) => !LAW_IDS.includes(o.rules[f]))) throw new Error("unknown rule");
+  const lines = o.lines.slice(0, 21).map(([s, m, r, q]) => ({ scene: SCENE_IDS[s], mirror: !!m, retest: !!r, path: Array.from({ length: 12 }, (_, i) => [q[2 * i] / 10, q[2 * i + 1] / 10]) }));
+  if (lines.some((l) => !l.scene || l.path.flat().some((n) => !Number.isFinite(n)))) throw new Error("bad drawing");
+  const text = (f) => String(o.words?.[f] ?? "").slice(0, 160);
+  return { rules: Object.fromEntries(found.map((f) => [f, o.rules[f]])), lessons: o.lessons || {}, words: Object.fromEntries(found.map((f) => [f, text(f)])), lines };
+}
+
+const OUTCOME = { changed: "After the lesson, the next line followed the real rule.", same: "After the lesson, the old rule came back.", unclear: "After the lesson, the next line fitted neither rule." };
+function finish() {
+  mode = "end"; langButton(); seal(""); $("cols").hidden = true; $("end").hidden = false;
+  const found = Object.values(agent.settled).map((s) => s.law), wrong = found.filter((l) => RULE_WORDS[l].home).length;
+  $("ask").textContent = tr(found.every((l) => RIGHTS.has(l)) ? "You already live in this universe." : wrong ? "This is the universe you believed in." : "Some of your rules are still a mystery to me.");
+  $("rules").replaceChildren(...Object.entries(agent.settled).map(([f, s]) => {
+    const row = el("div", "", "rule"), w = RULE_WORDS[s.law], l = agent.lessons.find((k) => k.family === f);
+    row.append(el("p", FAMILY_WORDS[f]), el("p", w.name, `name ${RIGHTS.has(s.law) ? "o" : "y"}`), el("p", w.says));
+    if (l) row.append(el("p", OUTCOME[l.result]), el("p", T`At home: ${w.home}`));
+    return row;
+  }));
+  visit(LAW_IDS.find((l) => RULE_WORDS[l].home && !found.includes(l) && topics.some((f) => l in E.LAWS[f])));
+  const all = Object.keys(FAMILY_WORDS), last = all.indexOf(topics[topics.length - 1]), next = [...all.slice(last + 1), ...all.slice(0, last)].filter((f) => !topics.includes(f));
+  $("more").hidden = !next.length; $("more").textContent = next.length ? T`Next topic: ${small(FAMILY_WORDS[next[0]])}` : ""; $("more").onclick = () => { topics = [next[0]]; start(); };
+  $("code").value = toCode(results()); $("copied").textContent = ""; $("share").hidden = !navigator.share; scrollTo(0, 0);
+}
+// Anyone, right or wrong, can step into a universe that runs on another rule.
+let V, away = 0;
+function visit(law) {
+  const family = Object.keys(E.LAWS).find((f) => law in E.LAWS[f]), scene = law === "picture" ? "hill" : { carry: "runner", curve: "track", graph: "walk", heat: "ice", current: "pair", push: "coast" }[family], w = RULE_WORDS[law];
+  const params = { usedUp: [2.7, 0.5], straightDown: [0], leftBehind: [-1.8], slope: [3.4], keepsCurving: [6, 1], flungOut: [2, 1], heightIsSpeed: [0.36, 0.32, 0.2, 1.7, 1.6], onlyGrows: [0.36, 0.32, 0.2, 1.7], picture: [1, 2.4, 0], speedIsPush: [0.45, 2.4, 0.01], runsOut: [0.45, 2.4, 0, 0, 0] }[law] || ((all) => all[all.length >> 1])(E.rule(scene, law).params);
+  const mine = played(law, E.lawPath(scene, law, params), scene), true_ = played(E.RIGHT[family], E.truth(scene), scene);
+  for (const b of $("trips").children) { b.setAttribute("aria-pressed", b.dataset.law === law); b.textContent = tr(RULE_WORDS[b.dataset.law].name); }
+  $("trip").textContent = T`Orange: ${w.says} Green: the real one.`;
+  V ??= board($("v")); V.size(); cancelAnimationFrame(away);
+  const t0 = performance.now();
+  (function tick(now) {
+    const f = calm ? 1 : Math.min(1, Math.max(0, (now - t0) / (isGraph(scene) ? 3600 : 1600))); V.clear(false); V.scene(scene, 1);
+    for (const [p, c] of [[true_, "--ours"], [mine, "--yours"]]) { const q = upTo(p, f, scene); if (isGraph(scene)) V.act(scene, p, f, css(c), c === "--ours" ? 1 : -1); V.line(q, css(c), Math.max(3, V.unit() * 0.5)); V.dot(q.at(-1), css(c)); }
+    if (f < 1) away = requestAnimationFrame(tick);
+  })(t0);
+}
+$("trips").append(...LAW_IDS.filter((l) => RULE_WORDS[l].home).map((l) => { const b = el("button", RULE_WORDS[l].name); b.dataset.law = l; b.onclick = () => visit(l); return b; }));
+
+$("main").onclick = () => {
+  if (mode === "draw") return answer();
+  if (mode === "lesson") return real();
+  if (mode === "compared") { agent.retest(); return next(); }
+  const h = agent.history.at(-1), why = $("why").value.trim();
+  if (why && !$("whyBox").hidden) whys[h.family] = why;
+  next();
+};
+$("why").addEventListener("keydown", (e) => { if (e.key === "Enter") $("main").click(); });
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("code").value); $("copied").textContent = tr("Copied."); }
+  catch { $("code").focus(); $("code").select(); $("copied").textContent = tr(document.execCommand("copy") ? "Copied." : "The code is selected. Copy it by hand."); }
+};
+$("share").onclick = () => navigator.share({ text: $("code").value }).catch(() => {});
+$("over").onclick = () => start();
+
+let sheets = [], misread = 0, current = [];
+function classView() {
+  const found = [...new Set($("codes").value.match(/WU1\.[\w-]+/g) || [])], kids = [];
+  for (const c of found) try { kids.push(fromCode(c)); } catch { /* counted below */ }
+  const bad = found.length - kids.length, typed = $("codes").value.trim();
+  const read = kids.length === 1 ? T`${kids.length} student read.` : T`${kids.length} students read.`;
+  $("count").textContent = !typed ? "" : !found.length ? tr("I can’t find a results code in that. Codes start with WU1.") : !bad ? read : bad === 1 ? T`${read} ${bad} code is damaged, probably cut off when copied.` : T`${read} ${bad} codes are damaged, probably cut off when copied.`;
+  const pages = sheets.length === 1 ? T`${sheets.length} worksheet read.` : sheets.length ? T`${sheets.length} worksheets read.` : "";
+  $("photoCount").textContent = !misread ? (sheets.length ? pages : "") : misread === 1 ? T`${pages} I couldn’t find a worksheet in ${misread} photo. Get all four corner squares in the picture.` : T`${pages} I couldn’t find a worksheet in ${misread} photos. Get all four corner squares in each picture.`;
+  $("clear").hidden = !sheets.length;
+  kids.push(...sheets);
+  const out = $("class"); out.replaceChildren();
+  current = kids; $("keepBox").hidden = !kids.length; $("kept").textContent = "";
+  if (!kids.length) return;
+  const seen = Object.entries(FAMILY_WORDS).filter(([f]) => kids.some((k) => f in k.rules));
+  const tally = (f) => LAW_IDS.map((l) => [l, kids.filter((k) => k.rules[f] === l).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const wrong = Object.keys(FAMILY_WORDS).flatMap((f) => tally(f).filter(([l]) => RULE_WORDS[l].home).map(([l, n]) => ({ f, l, n }))).sort((a, b) => b.n - a.n)[0];
+  const plan = el("section"); plan.append(el("h2", "Your next lesson"));
+  if (wrong) {
+    const w = RULE_WORDS[wrong.l], hold = kids.map((k, i) => [k.rules[wrong.f], i + 1]).filter(([r]) => r), a = hold.filter(([r]) => r === wrong.l).map(([, i]) => i), b = hold.filter(([r]) => r !== wrong.l).map(([, i]) => i);
+    const pairs = a.slice(0, b.length).map((s, i) => T`${s} with ${b[i]}`), dl = el("dl");
+    dl.append(el("dt", T`Start with “${w.name}”`), el("dd", wrong.n === 1 ? T`${wrong.n} of ${hold.length} holds it. ${w.says}` : T`${wrong.n} of ${hold.length} hold it. ${w.says}`), el("dt", "Do this in class"), el("dd", w.home), el("dt", "Then explain"), el("dd", w.idea));
+    if (pairs.length) dl.append(el("dt", "Pair students who disagree"), el("dd", T`${pairs.join(lang === "zh" ? "、" : ", ")}. Let each pair argue before you run the experiment.`));
+    plan.append(dl);
+  } else plan.append(el("p", "I found no wrong rule that I can name in these results."));
+  out.append(plan);
+  for (const [f, title] of seen) {
+    const s = el("section"); s.append(el("h2", title));
+    for (const [l, n] of tally(f)) { const r = el("div", "", "bar"), i = el("i"); i.style.cssText = `width:${(100 * n) / kids.filter((k) => k.rules[f]).length}%;background:var(${RIGHTS.has(l) ? "--ours" : RULE_WORDS[l].home ? "--yours" : "--dim"})`; const t = el("div"); t.append(i); r.append(el("span", RULE_WORDS[l].name), t, el("span", n)); s.append(r); }
+    out.append(s);
+  }
+  const each = el("section"); each.append(el("h2", "Each student"));
+  kids.forEach((k, n) => {
+    const d = el("div", "", "kid"), shots = el("div", "", "shots"); d.append(el("b", T`Student ${n + 1}`));
+    if (k.tag) {
+      const c = el("canvas", "", "tag"), pic = new ImageData(c.width = k.tag.width, c.height = k.tag.height);
+      k.tag.data.forEach((v, i) => { pic.data.fill(v, 4 * i, 4 * i + 3); pic.data[4 * i + 3] = 255; });
+      c.getContext("2d").putImageData(pic, 0, 0); c.setAttribute("role", "img"); c.setAttribute("aria-label", tr("Class number on the worksheet")); d.append(c);
+    }
+    for (const [f] of seen) if (f in k.rules) d.append(el("p", [T`${FAMILY_WORDS[f]}: ${k.rules[f] ? RULE_WORDS[k.rules[f]].name : "too few lines to tell"}.`, k.words[f] && T`In their words: “${k.words[f]}”`, tr(OUTCOME[k.lessons[f]] || "")].filter(Boolean).join(" ")));
+    for (const l of k.lines) { const c = el("canvas"); c.setAttribute("role", "img"); c.setAttribute("aria-label", `${SCENE_WORDS[l.scene].short}${l.retest ? ", after the lesson" : ""}`); shots.append(c); queueMicrotask(() => { const b = board(c); b.size(); b.clear(l.mirror); b.scene(l.scene); b.line(l.path, css(l.retest ? "--ours" : "--yours"), 2.5); }); }
+    d.append(shots); each.append(d);
+  });
+  each.append(el("p", "Orange lines came before a lesson, green lines after it."));
+  const print = el("button", "Print or save as PDF"); print.onclick = () => window.print();
+  const table = el("button", "Download as a spreadsheet"), acts = el("div", "", "acts"); table.onclick = () => download(kids, seen); acts.append(print, table); each.append(acts); out.append(each);
+}
+// One row for each student and topic, for a school's own mark book.
+function download(kids, seen) {
+  const ruleName = (id) => tr(id ? RULE_WORDS[id].name : "too few lines to tell");
+  const rows = kids.flatMap((k, n) => seen.filter(([f]) => f in k.rules).map(([f, title]) => [n + 1, tr(title), ruleName(k.rules[f]), tr(k.rules[f] === E.RIGHT[f] ? "yes" : RULE_WORDS[k.rules[f]]?.home ? "no" : "not sure"), tr(OUTCOME[k.lessons[f]] || ""), k.words[f] || ""]));
+  // A cell that starts like a formula would run in a spreadsheet, so it gets a quote mark first.
+  const cell = (v) => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+  const text = [["Student", "Topic", "Rule", "Real rule?", "After the lesson", "In their words"].map(tr), ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" })), download: "wrong-universe-class.csv" });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// Saved checks: class totals for each topic, so a class can be compared with itself later.
+const STORE = "wrong-universe-checks";
+function checks() {
+  try { const all = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(all) ? all.filter((c) => typeof c?.name === "string" && Number.isFinite(c.at) && c.topics && typeof c.topics === "object") : []; } catch { return []; }
+}
+function store(all) { try { localStorage.setItem(STORE, JSON.stringify(all)); return true; } catch { return false; } }
+$("keep").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("className").value.trim(), topics = {};
+  if (!name) return;
+  for (const f of Object.keys(FAMILY_WORDS)) for (const k of current) if (k.rules[f]) { const t = (topics[f] ??= {}); t[k.rules[f]] = (t[k.rules[f]] || 0) + 1; }
+  if (!Object.keys(topics).length) return void ($("kept").textContent = tr("There is no result to save yet."));
+  const ok = store([...checks(), { name, at: Date.now(), topics }]);
+  savedView(); $("kept").textContent = tr(ok ? "Saved in this browser." : "This browser doesn’t allow saving. Print or download the results instead.");
+});
+function savedView() {
+  const all = checks(), groups = new Map(), box = $("saved"); box.replaceChildren(); $("savedBox").hidden = !all.length;
+  for (const c of all) for (const [f, tally] of Object.entries(c.topics)) if (f in FAMILY_WORDS) { const key = `${c.name.toLowerCase()} ${f}`; groups.set(key, [...(groups.get(key) || []), { ...c, f, tally, n: Object.values(tally).reduce((s, v) => s + v, 0) }]); }
+  for (const list of groups.values()) {
+    list.sort((a, b) => a.at - b.at);
+    const { name, f } = list[0], first = list[0], last = list.at(-1), right = E.RIGHT[f], d = el("div", "", "saved"), title = el("h3"); title.textContent = `${name} · ${tr(FAMILY_WORDS[f])}`; d.append(title);
+    const share = (c, law) => (c.n ? Math.round((100 * (c.tally[law] || 0)) / c.n) : 0);
+    const worst = Object.keys(first.tally).filter((l) => RULE_WORDS[l]?.home).sort((a, b) => first.tally[b] - first.tally[a])[0];
+    if (list.length < 2) d.append(el("p", "One check so far. Ask again after the lesson and save it under the same class name."));
+    else d.append(el("p", worst ? T`Real rule: ${share(first, right)}% before, ${share(last, right)}% now. “${RULE_WORDS[worst].name}”: ${share(first, worst)}% before, ${share(last, worst)}% now.` : T`Real rule: ${share(first, right)}% before, ${share(last, right)}% now.`));
+    for (const c of list) {
+      const day = el("p"); day.textContent = new Date(c.at).toLocaleDateString(lang === "zh" ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" }); d.append(day);
+      for (const [law, color] of [[right, "--ours"], ...(worst ? [[worst, "--yours"]] : [])]) {
+        const row = el("div", "", "bar"), bar = el("i"), hold = el("div"); bar.style.cssText = `width:${share(c, law)}%;background:var(${color})`; hold.append(bar);
+        row.append(el("span", RULE_WORDS[law].name), hold, el("span", `${share(c, law)}%`)); d.append(row);
+      }
+    }
+    if (list.length > 1) d.append(el("p", "This compares class totals, not the same student with themselves."));
+    const drop = el("button", "Delete these checks", "quiet"); drop.onclick = () => { store(checks().flatMap((c) => { if (c.name.toLowerCase() !== name.toLowerCase() || !(f in c.topics)) return [c]; const { [f]: _, ...topics } = c.topics; return Object.keys(topics).length ? [{ ...c, topics }] : []; })); savedView(); }; d.append(drop);
+    box.append(d);
+  }
+}
+$("codes").addEventListener("input", classView);
+
+// The printed side: a sheet of six scenes, and photos of filled-in sheets read on this device.
+const PRINT = { "--line": "#d2d2d2", "--dim": "#c6c6c6", "--axis": "#c6c6c6", "--chalk": "#c6c6c6", "--night": "#ffffff" };
+let topic = "graph";
+function pickTopic(f) { topic = f; for (const b of $("topics").children) { b.setAttribute("aria-pressed", b.dataset.topic === f); b.textContent = tr(FAMILY_WORDS[b.dataset.topic]); } $("syllabus").textContent = tr(SYLLABUS[f]);
+  // A link works only once the page has a web address; a copy opened from a file has none.
+  const web = location.protocol.startsWith("http"), code = web && qr(studentLink());
+  for (const id of ["link", "whatsapp", "classroom"]) $(id).hidden = !web;
+  $("showQr").hidden = !code; if (!code) $("qr").hidden = true;
+  $("linked").textContent = "";
+  if (!web) return;
+  $("whatsapp").href = `https://wa.me/?text=${encodeURIComponent(`${T`Science check: ${FAMILY_WORDS[f]}. Draw a few lines, then send me your results code.`} ${studentLink()}`)}`;
+  $("classroom").href = `https://classroom.google.com/share?url=${encodeURIComponent(studentLink())}&title=${encodeURIComponent(T`Science check: ${FAMILY_WORDS[f]}`)}`;
+  if (!code) return;
+  const c = $("qr"), g = c.getContext("2d"), n = code.length + 8; c.width = c.height = n * 8; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#0a0e20";
+  code.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect((x + 4) * 8, (y + 4) * 8, 8, 8); }));
+}
+const studentLink = () => `${location.href.split("#")[0]}#t=${topic}`;
+$("topics").append(...Object.keys(FAMILY_WORDS).map((f) => { const b = el("button", FAMILY_WORDS[f]); b.dataset.topic = f; b.onclick = () => pickTopic(f); return b; }));
+pickTopic(topic);
+function drawSheet(family) {
+  const { PAGE, BOX } = Paper, page = $("sheet"), put = (node, x, y, w, h) => { node.style.cssText += `position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm`; page.append(node); };
+  const square = ([x, y], s) => { const b = el("div", "", "mark"); put(b, x - s / 2, y - s / 2, s, s); };
+  page.replaceChildren(); PAGE.corners.forEach((c) => square(c, PAGE.mark));
+  const n = Paper.TOPICS.indexOf(family);
+  PAGE.bits.forEach((b, i) => { if (!i || (n >> (i - 1)) & 1) square(b, 7); });
+  put(el("div", FAMILY_WORDS[family], "title"), 14, 20, 120, 8);
+  put(el("div", "Draw one dark line in each box. Leave a box empty if you have no idea.", "ask"), 14, 28, 120, 6);
+  put(el("div", "Class number (not your name):", "ask"), 140, 20, 60, 6);
+  put(el("div", "", "blank"), 140, 31, 56, 0);
+  Paper.sheet(family).forEach(({ scene, mirror }, i) => {
+    const [x, y] = BOX.at[i], c = el("canvas"), box = el("div", "", "box"), b = board(c, (k) => PRINT[k]);
+    put(el("div", SCENE_WORDS[scene].ask, "ask"), x, y - 14, BOX.w, 13); put(c, x, y, BOX.w, BOX.h); put(box, x, y, BOX.w, BOX.h);
+    b.size(1056, 634, 1); b.clear(mirror); b.scene(scene); if (!isGraph(scene)) { b.line(b.approach(scene), "#c6c6c6", 4, [2, 10]); b.dot(E.SCENES[scene].start, "#c6c6c6"); }
+  });
+}
+$("print").onclick = () => { drawSheet(topic); document.body.classList.add("sheet"); window.print(); };
+addEventListener("afterprint", () => document.body.classList.remove("sheet"));
+$("showQr").onclick = () => { const open = $("qr").hidden; $("qr").hidden = !open; $("showQr").setAttribute("aria-expanded", open); $("showQr").textContent = tr(open ? "Hide QR code" : "Show QR code"); };
+$("link").onclick = async () => { const url = studentLink(); try { await navigator.clipboard.writeText(url); $("linked").textContent = tr("Copied."); } catch { $("linked").textContent = url; } };
+async function grey(file) {
+  const image = await createImageBitmap(file), k = Math.min(1, 1800 / Math.max(image.width, image.height)), c = document.createElement("canvas");
+  c.width = Math.round(image.width * k); c.height = Math.round(image.height * k);
+  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(image, 0, 0, c.width, c.height);
+  const { data } = g.getImageData(0, 0, c.width, c.height), out = new Uint8Array(c.width * c.height);
+  for (let i = 0; i < out.length; i++) out[i] = 0.3 * data[4 * i] + 0.59 * data[4 * i + 1] + 0.11 * data[4 * i + 2];
+  return { width: c.width, height: c.height, data: out };
+}
+$("photos").addEventListener("change", async () => {
+  const files = [...$("photos").files]; $("photos").value = ""; misread = 0;
+  for (const [i, file] of files.entries()) {
+    $("photoCount").textContent = T`Reading photo ${i + 1} of ${files.length}…`;
+    await new Promise((go) => setTimeout(go, 20));
+    let page = null;
+    try { page = Paper.readSheet(await grey(file)); } catch { /* not a picture: counted as misread */ }
+    if (page) sheets.push({ rules: { [page.family]: WrongUniverse.judge(page.family, page.lines) }, lessons: {}, words: {}, lines: page.lines, tag: page.tag }); else misread++;
+  }
+  classView();
+});
+$("clear").onclick = () => { sheets = []; misread = 0; classView(); };
+
+$("swap").onclick = () => {
+  const toTeacher = $("teacher").hidden; $("teacher").hidden = !toTeacher; $("student").hidden = toTeacher;
+  $("swap").textContent = tr(toTeacher ? "Back to drawing" : "For teachers"); langButton(); if (!toTeacher && mode !== "end") { B.size(); paint(); story(); } scrollTo(0, 0);
+};
+// Phones fire resize when the address bar hides, so only a new width counts.
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === width) return;
+  width = innerWidth;
+  if (mode === "end" && !$("student").hidden) visit(document.querySelector("#trips [aria-pressed=true]").dataset.law);
+  if (mode !== "end" && !$("student").hidden) { B.size(); paint(); } });
+// Switching language starts the questions again, so it is offered only where nothing would be lost.
+function langButton() { $("lang").hidden = $("teacher").hidden && !(mode === "end" || (mode === "draw" && asked === 1)); }
+const fixed = [...document.querySelectorAll("main :not(script,style)")].flatMap((n) => [...n.childNodes]).filter((n) => n.nodeType === 3 && ZH[n.data.trim()]).map((n) => [n, n.data.trim()]);
+$("lang").onclick = () => {
+  lang = lang === "en" ? "zh" : "en";
+  document.documentElement.lang = lang === "en" ? "en" : "zh-HK"; $("lang").textContent = lang === "en" ? "中文" : "English";
+  for (const [n, s] of fixed) n.data = tr(s);
+  pickTopic(topic);
+  if (!$("teacher").hidden) { $("swap").textContent = tr("Back to drawing"); classView(); }
+  savedView();
+  if ($("qr").hidden) $("showQr").textContent = tr("Show QR code"); else $("showQr").textContent = tr("Hide QR code");
+  if (mode === "end") finish(); else if (asked === 1 && mode === "draw") start();
+};
+addEventListener("hashchange", () => location.reload());
+topics = named().length ? named() : ["carry", "curve"];
+start();
+savedView();
+</script>
+</body></html>
