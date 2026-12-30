@@ -50,6 +50,19 @@ ol,ul{list-style:none;margin:0;padding:0}
 .notes li:first-child::before{background:var(--chalk);box-shadow:0 0 0 4px rgba(243,239,226,.14),0 0 18px 2px rgba(243,239,226,.35)}
 .notes li:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:-1px;width:1px;background:var(--line)}
 .notes b{display:block;color:var(--chalk)}
+.notes small{display:block;margin-top:4px;color:var(--ours);font-size:13.5px}
+.mind{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:18px}.mind p{font-size:15.5px;line-height:1.42;margin-bottom:12px}
+.mind h3{font-size:15px;font-weight:650;margin:0 0 6px}
+.notes #stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.notes #stages li{padding:5px 4px;text-align:center;border-radius:8px;font-size:14px;line-height:1.3;background:rgba(160,178,245,.10);transition:background .3s,color .3s}
+.notes #stages li[aria-current]{background:var(--ours);color:var(--deep);font-weight:700}
+.notes #stages li::before,.notes #stages li::after,.notes #belief li::before,.notes #belief li::after{content:none}
+.notes #stages li,.notes #belief li{animation:none}
+.notes #belief li{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;gap:9px;align-items:center;padding:3px 0;font-size:14.5px;line-height:1.25}
+#belief i{display:block;height:8px;border-radius:4px;background:rgba(160,178,245,.14);overflow:hidden}#belief em{display:block;height:100%;border-radius:4px;background:var(--dim);transition:width .7s var(--ease)}
+#belief span:last-child{text-align:right;font-variant-numeric:tabular-nums}#belief .named,#belief .real{color:var(--chalk);font-weight:650}#belief .named em{background:var(--yours)}#belief .real em{background:var(--ours)}
+#work{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:760px;margin-bottom:14px}#work li{color:var(--dim)}#work b{display:block;font:760 34px/1.1 var(--show);color:var(--chalk)}
+summary{cursor:pointer;font-weight:650;min-height:46px;display:flex;align-items:center;width:fit-content;text-decoration:underline;text-underline-offset:4px}details .notes{padding-top:10px;max-width:62ch}
 @media(min-width:1000px){.notes{padding-top:4px}}
 @media(max-width:560px){.stage{margin:0 -22px}.stage::after,#c{border-radius:0}.seal{right:10px}}
 @media(prefers-reduced-motion:no-preference){.notes li:first-child{animation:in .6s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(-10px)}}}
@@ -111,9 +124,10 @@ a.btn{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;bo
 <dl id="lesson" hidden></dl>
 <label id="whyBox" hidden>In a few words, why does it go that way? You can skip this.<input id="why" maxlength="160" autocomplete="off"></label>
 <div class="acts"><button class="go" id="main"></button><button id="again">Draw again</button></div></div>
-</div><aside class="notes"><h2>What I’m working out</h2><ol id="notes"></ol></aside></div>
+</div><aside class="notes"><div class="mind"><h2>The agent at work</h2><p>My goal: find the rule behind your lines, and prove it before I name it.</p><ol id="stages" aria-label="Steps"></ol><h3 id="beliefTitle"></h3><ul id="belief"></ul></div><h2>What I’m working out</h2><ol id="notes"></ol></aside></div>
 <div id="end" hidden><div id="rules"></div>
 <div class="acts" style="margin-top:20px"><button class="go" id="more" hidden></button></div>
+<section><h2>What the agent did by itself</h2><ul id="work"></ul><details><summary>Read every decision I made</summary><ol class="notes" id="log"></ol></details></section>
 <section><h2>Visit another universe</h2><p>Each of these is a rule that people really use.</p><div class="acts" id="trips"></div><canvas id="v" role="img" aria-label="Another universe next to the real one"></canvas><p id="trip" aria-live="polite" style="margin-top:12px"></p></section>
 <section><h2>Your results code</h2><p>It holds your drawings, the rules I found and anything you typed. It has no name in it, and nothing is sent anywhere unless you share it.</p>
 <textarea id="code" readonly rows="4" aria-label="Your results code"></textarea>
@@ -1364,6 +1378,29 @@ const ZH = {
   "Drag from the lamp. The light will follow your line.": "從燈塔的燈拖出一條線，光就會跟着它走。", "Your line becomes the law.": "你畫的線，就是定律。",
   "Draw what you think happens next. I work out the science rule behind your line, then run the world where it’s true.": "畫出你認為接下來會發生的事。我會找出這條線背後的科學規則，再運行那條規則成立的世界。",
   "Start drawing": "開始畫", "Free, with no sign-up. Your drawings stay on this device.": "免費，無須登記。你的畫只留在這部裝置。", "your line": "你的線", "the real light": "真正的光",
+  "The agent at work": "智能體正在工作",
+  "My goal: find the rule behind your lines, and prove it before I name it.": "我的目標：找出你的線背後的規則，先證實，才說出來。",
+  "Choose": "選題",
+  "Read": "讀線",
+  "Bet": "打賭",
+  "Name": "說出規則",
+  "Teach": "教學",
+  "Recheck": "再檢驗",
+  "Steps": "步驟",
+  "Rules you might be using: {0}": "你可能在用的規則：{0}",
+  "None I know": "我不認識的規則",
+  "Rule {0}": "規則 {0}",
+  "Tool: scene picker": "工具：情境選擇器",
+  "Tool: scene picker, compared {0} questions": "工具：情境選擇器，比較了 {0} 道題",
+  "Tool: world simulator, to draw my bet": "工具：世界模擬器，用來畫出我的預測",
+  "Tool: world simulator, to run your rule": "工具：世界模擬器，用來運行你的規則",
+  "Tool: line reader, checked {0} rules": "工具：線條讀取器，核對了 {0} 條規則",
+  "What the agent did by itself": "智能體自己完成的工作",
+  "Read every decision I made": "查看我的每一個決定",
+  "Questions I chose": "我選的題目",
+  "Bets I sealed": "我封存的預測",
+  "Bets I won": "我猜中的預測",
+  "Lessons I built": "我設計的課堂",
 };
 </script><script>const { Agent } = WrongUniverse, E = Engine;
 const $ = (id) => document.getElementById(id), LAW_IDS = Object.keys(RULE_WORDS), SCENE_IDS = Object.keys(E.SCENES);
@@ -1581,7 +1618,33 @@ function story() { if (mode === "draw" && isGraph(step.scene) && !["current", "p
 function halt() { cancelAnimationFrame(frame); clearTimeout(frame); }
 function say(verdict, text) { $("verdict").textContent = tr(verdict); $("say").textContent = tr(text); }
 function button(label, on = true) { $("main").textContent = tr(label); $("main").disabled = !on; }
-function note(title, text) { const li = el("li", text); li.prepend(el("b", title)); $("notes").prepend(li); }
+// Each entry is kept in both languages, because the full log can be reread after a switch.
+let log = [];
+function entry(e) { const [title, text, tool] = e[lang], li = el("li", text); li.prepend(el("b", title)); if (tool) li.append(el("small", tool)); return li; }
+function note(make) {
+  const now = lang, e = {};
+  for (lang of ["en", "zh"]) e[lang] = make();
+  lang = now; log.push(e); $("notes").prepend(entry(e)); mind();
+}
+const STAGES = ["Choose", "Read", "Bet", "Name", "Teach", "Recheck"];
+let stage = "Choose", minding = "";
+// The live state of the agent: which step it is on, and how likely each rule is. Names stay hidden until a rule is settled.
+function mind(at = stage) {
+  stage = at;
+  $("stages").replaceChildren(...STAGES.map((n) => { const li = el("li", n); if (n === at) li.setAttribute("aria-current", "step"); return li; }));
+  const f = step.family || agent.history.at(-1)?.family; if (!f) return;
+  const b = Object.entries(agent.belief[f]), done = agent.settled[f], key = f + lang;
+  if (minding !== key) { minding = key; $("belief").replaceChildren(...b.map(() => { const li = el("li"); li.append(el("span"), el("i"), el("span")); li.children[1].append(el("em")); return li; })); }
+  $("beliefTitle").textContent = T`Rules you might be using: ${small(FAMILY_WORDS[f])}`;
+  b.forEach(([law, p], i) => {
+    const share = `${Math.min(99, Math.round(p * 100))}%`; // It is never certain, so it never shows 100%.
+    const [name, bar, pct] = $("belief").children[i].children, named = done?.law === law && !["other", "mixed"].includes(law);
+    name.textContent = law === "other" ? tr("None I know") : named ? tr(RULE_WORDS[law].name) : T`Rule ${i + 1}`;
+    bar.firstChild.style.width = pct.textContent = share;
+    $("belief").children[i].className = named ? (RIGHTS.has(law) ? "real" : "named") : "";
+  });
+}
+const weighed = () => topics.filter((f) => !agent.settled[f]).reduce((n, f) => n + agent.questions(f).length, 0);
 const seal = (text, open) => { $("seal").hidden = !text; $("seal").textContent = tr(text || ""); $("seal").classList.toggle("open", !!open); };
 const possible = (family) => Object.values(agent.belief[family]).filter((p) => p > 0.05).length;
 const left = (family) => (possible(family) > 1 ? T`${possible(family)} rules still fit you.` : "One rule is ahead, but not by enough.");
@@ -1591,7 +1654,7 @@ function show(drawn = null, tracks = []) { shown = { scene: step.scene, mirror: 
 const named = () => (/#t=([a-z,]+)/.exec(location.hash)?.[1] || "").split(",").filter((f) => f in FAMILY_WORDS);
 function start() {
   agent = new Agent(topics); whys = {}; asked = 0;
-  $("notes").replaceChildren(); $("end").hidden = true; $("cols").hidden = false;
+  $("notes").replaceChildren(); log = []; minding = ""; $("end").hidden = true; $("cols").hidden = false;
   next();
 }
 function next() {
@@ -1602,12 +1665,13 @@ function next() {
   $("c").classList.remove("still"); $("again").hidden = true;
   $("ask").textContent = tr(SCENE_WORDS[step.scene].ask);
   seal(step.bet ? "My bet is sealed" : "");
-  const first = !agent.asked(step.family).length;
-  if (step.type === "retest") { say("Same idea, new scene.", "Draw what you think happens now."); note(T`Question ${asked}: checking the lesson`, "I picked a scene you have seen least, so you can’t copy the last answer."); }
-  else if (step.bet) { say("I’ve already drawn what I think you’ll draw.", "Now draw yours, and we’ll open mine."); note(T`Question ${asked}: a bet`, "If I understand your rule, I can draw your line before you do."); }
+  const first = !agent.asked(step.family).length, options = step.type === "ask" ? weighed() : 0;
+  stage = step.type === "retest" ? "Recheck" : step.bet ? "Bet" : "Choose";
+  if (step.type === "retest") { say("Same idea, new scene.", "Draw what you think happens now."); note(() => [T`Question ${asked}: checking the lesson`, "I picked a scene you have seen least, so you can’t copy the last answer.", "Tool: scene picker"]); }
+  else if (step.bet) { say("I’ve already drawn what I think you’ll draw.", "Now draw yours, and we’ll open mine."); note(() => [T`Question ${asked}: a bet`, "If I understand your rule, I can draw your line before you do.", "Tool: world simulator, to draw my bet"]); }
   else {
     say("", isGraph(step.scene) ? "Start at the left and draw with your finger or mouse. A shaky line is fine." : T`Start at the ${SCENE_WORDS[step.scene].thing} and draw with your finger or mouse. A shaky line is fine.`);
-    note(T`Question ${asked}: ${small(SCENE_WORDS[step.scene].short)}`, first ? T`I know ${agent.lawCount(step.family)} rules people use here. This scene separates them best.` : T`${left(step.family)} This scene separates them best.`);
+    note(() => [T`Question ${asked}: ${small(SCENE_WORDS[step.scene].short)}`, first ? T`I know ${agent.lawCount(step.family)} rules people use here. This scene separates them best.` : T`${left(step.family)} This scene separates them best.`, options > 1 ? T`Tool: scene picker, compared ${options} questions` : "Tool: scene picker"]);
   }
   button("That’s my path", false); B.size(); if (isGraph(step.scene)) { anim = null; halt(); paint(); story(); } else play("intro", 900); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
 }
@@ -1648,24 +1712,25 @@ function answer() {
   show(h.drawn, tracks);
   if (h.bet) seal("My bet, drawn before yours", true);
   play("run", !tracks.length ? 300 : isGraph(h.scene) ? 2600 : 1300, () => {
-    button("Next");
+    button("Next"); stage = h.type === "retest" ? "Recheck" : settled ? "Name" : "Read";
+    const read = () => T`Tool: line reader, checked ${E.lawsFor(h.scene).length} rules`;
     if (h.type === "retest") {
       const r = agent.lessons.find((l) => l.family === h.family).result;
       say({ changed: "You moved universe.", same: "Your old rule is still in charge.", unclear: "I can’t tell yet." }[r],
         { changed: "That line follows the real rule. One line isn’t proof, so try it again in a few days.", same: T`Your line still says “${small(RULE_WORDS[h.top].name)}”. That’s normal: these rules are hard to shift. Try the home experiment.`, unclear: "That line isn’t your old rule, but it isn’t the real one either." }[r]);
-      return note("Lesson checked", { changed: "The new line follows the real rule.", same: "The old rule came back.", unclear: "The new line fits neither." }[r]);
+      return note(() => ["Lesson checked", { changed: "The new line follows the real rule.", same: "The old rule came back.", unclear: "The new line fits neither." }[r], read()]);
     }
     if (settled) {
       const w = RULE_WORDS[settled.law], known = !["mixed", "other"].includes(settled.law);
       if (RIGHTS.has(settled.law)) say("You already have this one right.", w.says);
       else if (known) say(h.bet ? T`I won. In your universe, ${small(w.name)}.` : T`In your universe, ${small(w.name)}.`, w.says);
       else say(settled.law === "mixed" ? "You don’t use just one rule here." : "I don’t know your rule.", T`${w.says} I won’t guess.`);
-      return note(known ? "Rule found" : "No rule named", known ? (h.bet ? T`${w.name}. I drew your line before you did.` : T`${w.name}. Two of your lines follow it, and none of the other scenes can test it.`) : T`I asked ${agent.asked(h.family).length} times and I’m not sure, so I’m not naming one.`);
+      return note(() => [known ? "Rule found" : "No rule named", known ? (h.bet ? T`${w.name}. I drew your line before you did.` : T`${w.name}. Two of your lines follow it, and none of the other scenes can test it.`) : T`I asked ${agent.asked(h.family).length} times and I’m not sure, so I’m not naming one.`, read()]);
     }
     const betNext = now.type === "ask" && now.bet && now.family === h.family;
-    if (h.bet) { say(h.won ? "I can’t tell yet." : "I lost that bet.", h.won ? "Close, but not close enough for me to be sure." : "You drew something I didn’t expect, so I’ll keep asking."); note(h.won ? "Bet not settled" : "Bet lost", h.won ? "Your line was close to my bet, but I’m still not sure." : "Your line followed a different rule from the one I bet on."); }
-    else if (betNext) { say("I think I know your rule.", "I won’t say it yet. I’ll bet on your next line first."); note("One idea stands out", "A lucky guess is easy, so I’ll test it with a bet."); }
-    else { say(law ? (possible(h.family) > 1 ? "That fits more than one rule." : "I have a hunch, but I’m not sure yet.") : "That line doesn’t match a rule I know.", "I’ll ask in a way that tells them apart."); note("Still unsure", left(h.family)); }
+    if (h.bet) { say(h.won ? "I can’t tell yet." : "I lost that bet.", h.won ? "Close, but not close enough for me to be sure." : "You drew something I didn’t expect, so I’ll keep asking."); note(() => [h.won ? "Bet not settled" : "Bet lost", h.won ? "Your line was close to my bet, but I’m still not sure." : "Your line followed a different rule from the one I bet on.", read()]); }
+    else if (betNext) { say("I think I know your rule.", "I won’t say it yet. I’ll bet on your next line first."); note(() => ["One idea stands out", "A lucky guess is easy, so I’ll test it with a bet.", read()]); }
+    else { say(law ? (possible(h.family) > 1 ? "That fits more than one rule." : "I have a hunch, but I’m not sure yet.") : "That line doesn’t match a rule I know.", "I’ll ask in a way that tells them apart."); note(() => ["Still unsure", left(h.family), read()]); }
     if (agent.asked(h.family).length === 1) $("whyBox").hidden = false;
   });
 }
@@ -1677,7 +1742,7 @@ function teach() {
   shown = { scene: h.scene, mirror: h.mirror, drawn: h.drawn, tracks: [mine] };
   $("ask").textContent = tr("Your universe, next to the real one.");
   say("This one is yours.", T`${w.name}: ${small(w.says)}`);
-  button("Run the real one", false); note("Building your lesson", T`It starts from the line you drew for “${small(SCENE_WORDS[h.scene].short)}”.`);
+  button("Run the real one", false); stage = "Teach"; note(() => ["Building your lesson", T`It starts from the line you drew for “${small(SCENE_WORDS[h.scene].short)}”.`, "Tool: world simulator, to run your rule"]);
   scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); B.size();
   play("run", isGraph(h.scene) ? 3200 : 1500, () => button("Run the real one"));
 }
@@ -1719,6 +1784,9 @@ function finish() {
     if (l) row.append(el("p", OUTCOME[l.result]), el("p", T`At home: ${w.home}`));
     return row;
   }));
+  const bets = agent.history.filter((h) => h.bet), counts = [agent.history.length, bets.length, bets.filter((h) => h.won).length, agent.lessons.length];
+  $("work").replaceChildren(...["Questions I chose", "Bets I sealed", "Bets I won", "Lessons I built"].map((n, i) => { const li = el("li", n); li.prepend(el("b", counts[i])); return li; }));
+  $("log").replaceChildren(...log.map(entry));
   visit(LAW_IDS.find((l) => RULE_WORDS[l].home && !found.includes(l) && topics.some((f) => l in E.LAWS[f])));
   const all = Object.keys(FAMILY_WORDS), last = all.indexOf(topics[topics.length - 1]), next = [...all.slice(last + 1), ...all.slice(0, last)].filter((f) => !topics.includes(f));
   $("more").hidden = !next.length; $("more").textContent = next.length ? T`Next topic: ${small(FAMILY_WORDS[next[0]])}` : ""; $("more").onclick = () => { topics = [next[0]]; start(); };
